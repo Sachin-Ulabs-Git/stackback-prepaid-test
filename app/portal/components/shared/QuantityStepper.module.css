@@ -1,0 +1,21 @@
+@reference "../../styles/portal.css";
+
+.section {
+  @apply mb-4;
+}
+
+.label {
+  @apply text-xs font-medium text-slate-600 mb-1.5 block;
+}
+
+.wrap {
+  @apply inline-flex items-center rounded-xl border border-slate-200;
+}
+
+.btn {
+  @apply p-2 hover:bg-slate-50 transition-colors;
+}
+
+.value {
+  @apply px-4 py-1.5 text-sm font-medium text-slate-900 min-w-[3rem] text-center;
+}

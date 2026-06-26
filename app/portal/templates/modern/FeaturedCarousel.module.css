@@ -1,0 +1,90 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #0f172a;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+.scrollBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.scrollBtn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.scrollBtnActive:hover {
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.scrollBtnDisabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+.scrollArea {
+  display: flex;
+  align-items: stretch; /* stretch every slot to the tallest card's height */
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollArea::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bundle cards are denser — wider slot. display:flex on the slot passes the
+ * stretched height through to the card inside, so every card in the row
+ * ends up the same height as the tallest one.
+ * Width scales with viewport so carousel cards breathe like the browse grid. */
+.cardSlot {
+  flex: 0 0 auto;
+  width: clamp(240px, 28vw, 320px);
+  display: flex;
+  scroll-snap-align: start;
+}
+
+/* Subscription cards are compact — narrower slot. Same equal-height trick. */
+.cardSlotSub {
+  flex: 0 0 auto;
+  width: clamp(180px, 20vw, 240px);
+  display: flex;
+  scroll-snap-align: start;
+}

@@ -1,0 +1,62 @@
+.wrap {
+  border-top: 1.5px solid var(--sb-border);
+  background: var(--sb-bg);
+  flex-shrink: 0;
+}
+.breakdownWrap { padding: 0 24px 8px; }
+.ctaWrap { padding: 0 24px 14px; }
+.ctaWrapOnly { padding: 14px 24px; }
+
+/* Collapsible header for the breakdown — click to show/hide the rows. */
+.toggleRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sb-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.toggleRow:hover { color: var(--sb-text); }
+.toggleLabel { line-height: 1; }
+.toggleChevron {
+  color: var(--sb-text-muted);
+  transition: transform 0.2s;
+}
+.toggleChevronOpen { transform: rotate(180deg); }
+
+.cta {
+  width: 100%;
+  padding: 14px 0;
+  border-radius: var(--sb-radius-btn);
+  border: none;
+  background: var(--sb-muted);
+  color: var(--sb-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: not-allowed;
+  font-family: inherit;
+  transition: background 0.2s;
+  letter-spacing: -0.1px;
+}
+.ctaActive {
+  background: var(--sb-primary);
+  color: var(--sb-primary-fg, #fff);
+  cursor: pointer;
+}
+.cta:disabled { opacity: 0.6; }
+
+/* Group 7 preset: ctaButton = "outline" — transparent bg, primary stroke
+   + primary text. Overrides .ctaActive's solid fill when set. */
+.ctaOutline.ctaActive {
+  background: transparent;
+  color: var(--sb-primary);
+  border: 1.5px solid var(--sb-primary);
+}

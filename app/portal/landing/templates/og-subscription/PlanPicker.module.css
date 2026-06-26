@@ -1,0 +1,422 @@
+/* Step header */
+.stepHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stepCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--sb-text-muted);
+  color: var(--sb-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stepLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+
+/* Plan dropdown */
+.dropdownWrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.dropdownBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 1px solid var(--sb-border);
+  background: var(--sb-bg);
+  cursor: pointer;
+  transition: border-radius 120ms;
+  border-radius: var(--sb-radius);
+}
+
+.dropdownBtnOpen {
+  border-radius: var(--sb-radius) var(--sb-radius) 0 0;
+}
+
+.dropdownPlanName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sb-text-secondary);
+}
+
+.dropdownRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discountBadge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sb-savings);
+  background: var(--sb-savings-subtle);
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sb-savings-subtle);
+}
+
+.dropdownChevron {
+  color: var(--sb-text-muted);
+  transition: transform 120ms;
+}
+
+.dropdownChevronOpen {
+  transform: rotate(180deg);
+}
+
+.dropdownList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: var(--sb-bg);
+  border: 1px solid var(--sb-border);
+  border-top: none;
+  border-radius: 0 0 var(--sb-radius) var(--sb-radius);
+  overflow: hidden;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 80ms;
+}
+
+.dropdownItem:hover {
+  background: var(--sb-muted);
+}
+
+.dropdownItemName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sb-text-secondary);
+}
+
+/* Payment toggle */
+.paymentToggle {
+  display: flex;
+  background: var(--sb-muted);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.paymentBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: calc(var(--sb-radius) - 4px);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 120ms;
+  border: none;
+  background: transparent;
+  color: var(--sb-text-muted);
+}
+
+.paymentBtn:hover {
+  color: var(--sb-text-secondary);
+}
+
+.paymentBtnActive {
+  background: var(--sb-primary);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Schedule cards grid */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .cardsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  position: relative;
+  text-align: left;
+  border-radius: var(--sb-radius);
+  border: 2px solid var(--sb-border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 120ms;
+  background: var(--sb-bg);
+  padding: 14px;
+}
+
+.card:hover {
+  border-color: var(--sb-text-muted);
+}
+
+.cardSelected {
+  border-color: var(--sb-border-strong);
+  background: var(--sb-primary-subtle);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.cardComfortable {
+  padding: 20px;
+}
+
+.cardLastOdd {
+  grid-column: 1 / -1;
+}
+
+/* Card line 1: duration + tag */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+
+.cardTag {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: calc(var(--sb-radius) / 3);
+}
+
+/* Card line 2: frequency + deliveries */
+.cardFreq {
+  font-size: 11px;
+  color: var(--sb-text-secondary);
+  margin-bottom: 12px;
+}
+
+/* Card line 3: price row */
+.cardPriceRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.cardPrices {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cardPrice {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.cardOriginal {
+  font-size: 11px;
+  color: var(--sb-text-muted);
+  text-decoration: line-through;
+}
+
+.cardDiscount {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: calc(var(--sb-radius) / 3);
+  background: var(--sb-savings-subtle);
+  color: var(--sb-savings);
+}
+
+.cardDiscountSelected {
+  background: var(--sb-savings-subtle);
+  color: var(--sb-savings);
+}
+
+.cardGift {
+  font-size: 10px;
+  color: var(--sb-alert-warning);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Customer choice stepper */
+.choiceStepper {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sb-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.choiceLabel {
+  flex: 1;
+}
+
+.choiceLabelTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sb-text-secondary);
+}
+
+.choiceLabelRange {
+  font-size: 10px;
+  color: var(--sb-text-muted);
+}
+
+.choiceButtons {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--sb-border);
+  border-radius: calc(var(--sb-radius) - 4px);
+  overflow: hidden;
+  background: var(--sb-bg);
+}
+
+.choiceBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--sb-text-secondary);
+}
+
+.choiceBtn:disabled {
+  color: var(--sb-text-muted);
+  cursor: default;
+}
+
+.choiceCount {
+  width: 28px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+
+/* Summary nudge */
+.summary {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--sb-text-muted);
+}
+
+.summaryLine {
+  flex: 1;
+  height: 1px;
+  background: var(--sb-border);
+}
+
+.summaryBold {
+  font-weight: 700;
+  color: var(--sb-text-secondary);
+}
+
+.summaryGreen {
+  font-weight: 600;
+  color: var(--sb-savings);
+}
+
+/* Rewards */
+.rewards {
+  margin-top: 12px;
+  background: var(--sb-alert-reward-subtle);
+  border: 1px solid var(--sb-alert-reward-border);
+  border-radius: var(--sb-radius);
+  padding: 12px;
+}
+
+.rewardsTitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sb-alert-reward);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rewardRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rewardRow:last-child {
+  margin-bottom: 0;
+}
+
+.rewardEmoji {
+  font-size: 16px;
+}
+
+.rewardImg {
+  width: 32px;
+  height: 32px;
+  border-radius: calc(var(--sb-radius) / 3);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.rewardInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.rewardName {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sb-text);
+}
+
+.rewardMeta {
+  font-size: 10px;
+  color: var(--sb-text-muted);
+}
+
+.rewardTrigger {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--sb-alert-warning);
+  background: var(--sb-alert-warning-subtle);
+  padding: 2px 6px;
+  border-radius: calc(var(--sb-radius) / 3);
+  border: 1px solid var(--sb-alert-reward-border);
+}

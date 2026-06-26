@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ec2:*",
+        "ecs:*",
+        "ecr:*",
+        "elasticfilesystem:*",
+        "servicediscovery:*",
+        "elasticloadbalancing:*",
+        "application-autoscaling:*",
+        "route53:*",
+        "iam:PassRole",
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy",
+        "iam:CreatePolicy",
+        "iam:DeletePolicy",
+        "iam:GetRole",
+        "iam:GetPolicy",
+        "iam:ListAttachedRolePolicies",
+        "logs:*",
+        "ssm:*",
+        "cloudwatch:*",
+        "acm:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

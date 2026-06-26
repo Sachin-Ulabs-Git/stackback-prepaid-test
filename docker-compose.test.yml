@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: test-redis
+    networks:
+      - app-network
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+      args:
+        SHOPIFY_APP_URL: https://ulabs-subscription-app-alb-6922687.ap-south-1.elb.amazonaws.com
+        HOST: 0.0.0.0
+        SHOPIFY_APP_HANDLE: stackback-dev
+    container_name: test-app
+    networks:
+      - app-network
+    ports:
+      - "80:80"
+      - "3457:3457"
+    env_file:
+      - environments/local.env
+    depends_on:
+      redis:
+        condition: service_healthy
+
+networks:
+  app-network:
+    driver: bridge

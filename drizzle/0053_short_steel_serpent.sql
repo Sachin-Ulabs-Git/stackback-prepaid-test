@@ -1,0 +1,2 @@
+ALTER TABLE "bundle" ADD COLUMN "custom_checkout_active" boolean DEFAULT true NOT NULL;--> statement-breakpoint
+ALTER TABLE "subscribe" ADD COLUMN "custom_checkout_active" boolean DEFAULT true NOT NULL;

@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: dev-redis
+    networks:
+      - app-network
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: dev-app
+    networks:
+      - app-network
+    ports:
+      - "3000:3000"
+      - "3457:3457"
+    environment:
+      - DOCKER_ENV=true
+      - NODE_ENV=development
+    env_file:
+      - environments/local.env
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      # Mount source code for hot reloading
+      - ./app:/app/app
+      - ./public:/app/public
+      - ./extensions:/app/extensions
+      - ./drizzle:/app/drizzle
+      - ./prisma:/app/prisma
+      - ./environments:/app/environments
+      # Mount config files
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./drizzle.config.ts:/app/drizzle.config.ts
+      - ./vite.config.ts:/app/vite.config.ts
+      - ./vite.config.portal.ts:/app/vite.config.portal.ts
+      - ./remix.config.js:/app/remix.config.js
+      - ./shopify.app.toml:/app/shopify.app.toml
+      # Exclude node_modules from volume mount (use container's version)
+      - /app/node_modules
+      - /app/extensions/subscribe-transform/node_modules
+    stdin_open: true
+    tty: true
+
+networks:
+  app-network:
+    driver: bridge

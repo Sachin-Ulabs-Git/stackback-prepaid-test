@@ -1,0 +1,1 @@
+ALTER TABLE "shop_portal_settings" ADD COLUMN "metaobject_type" text;

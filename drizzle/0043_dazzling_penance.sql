@@ -1,0 +1,2 @@
+ALTER TABLE "portal_templates" RENAME COLUMN "dashboard_settings_schema" TO "shop_settings_schema";--> statement-breakpoint
+ALTER TABLE "portal_templates" RENAME COLUMN "dashboard_default_settings" TO "shop_default_settings";

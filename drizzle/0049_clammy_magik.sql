@@ -1,0 +1,1 @@
+ALTER TABLE "bundle" ADD COLUMN "dummy_discount" jsonb;

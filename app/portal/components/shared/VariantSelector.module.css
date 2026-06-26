@@ -1,0 +1,25 @@
+@reference "../../styles/portal.css";
+
+.group {
+  @apply mb-3;
+}
+
+.label {
+  @apply text-xs font-medium text-slate-600 mb-1.5 block;
+}
+
+.values {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.btn {
+  @apply px-3 py-1.5 text-xs font-medium rounded-xl transition-all border;
+}
+
+.active {
+  @apply bg-slate-900 text-white border-slate-900;
+}
+
+.inactive {
+  @apply bg-white text-slate-700 border-slate-200 hover:border-slate-300;
+}

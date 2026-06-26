@@ -1,0 +1,121 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.toggleBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.toggleBtn:hover {
+  background: #f8fafc;
+}
+
+.toggleLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggleTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.content {
+  padding: 0 20px 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  padding-top: 16px;
+}
+
+.columnTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.infoLabel {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  font-weight: 500;
+  color: #0f172a;
+  text-align: right;
+}
+
+.emailLink {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.emailLink:hover {
+  text-decoration: underline;
+}
+
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  background: #fef9c3;
+  color: #854d0e;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.taxNote {
+  font-size: 10px;
+  color: #94a3b8;
+  text-align: right;
+}
+
+.divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 8px 0;
+}
+
+.noAddress {
+  font-size: 12px;
+  color: #94a3b8;
+}

@@ -1,0 +1,5 @@
+@reference "../../styles/portal.css";
+
+.bar {
+  @apply py-2.5 px-4 flex items-center justify-center text-xs font-medium shrink-0;
+}

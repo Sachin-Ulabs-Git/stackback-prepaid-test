@@ -1,0 +1,219 @@
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mainRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.image {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badgePrepaid {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  background: #faf5ff;
+  color: #7c3aed;
+  border: 1px solid #e9d5ff;
+  flex-shrink: 0;
+}
+
+.badgePayg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  background: #f0fdfa;
+  color: #0d9488;
+  border: 1px solid #99f6e4;
+  flex-shrink: 0;
+}
+
+.meta {
+  font-size: 10px;
+  color: #64748b;
+  display: block;
+}
+
+.typeBadge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 500;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.priceCol {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: #94a3b8;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  transition: all 0.15s;
+}
+
+.removeBtn:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+/* Bundle contents */
+.bundleSection {
+  border-top: 1px solid #f1f5f9;
+  background: rgba(248, 250, 252, 0.5);
+}
+
+.bundleToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.bundleLabel {
+  display: block;
+  padding: 8px 12px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bundleContents {
+  padding: 0 12px 8px;
+}
+
+.bundleItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+.bundleItemTitle {
+  color: #475569;
+  flex: 1;
+  min-width: 0;
+}
+
+.bundleItemVariant {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.bundleItemQty {
+  color: #94a3b8;
+}
+
+.bundleItemPrice {
+  color: #475569;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+/* Subscription plan */
+.planPrepaid {
+  padding: 8px 12px;
+  border-top: 1px solid #e9d5ff;
+  background: rgba(250, 245, 255, 0.4);
+}
+
+.planPayg {
+  padding: 8px 12px;
+  border-top: 1px solid #99f6e4;
+  background: rgba(240, 253, 250, 0.4);
+}
+
+.planHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.planPrepaid .planLabel { color: #7c3aed; }
+.planPayg .planLabel { color: #0d9488; }
+.planPrepaid .planFreq { color: #7c3aed; }
+.planPayg .planFreq { color: #0d9488; }
+
+.planPrice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.planPriceLabel {
+  color: #475569;
+}
+
+.planTotal {
+  font-weight: 700;
+  color: #0f172a;
+}

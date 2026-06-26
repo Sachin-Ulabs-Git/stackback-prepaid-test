@@ -1,0 +1,226 @@
+.page {
+  min-height: 100vh;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-family: var(--landing-font-body);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 100px;
+}
+
+/* Back-to-dashboard link shown above the first banner.
+   Aligned to the left edge of the viewport, not the centered content container. */
+.backLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 16px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sb-text-muted, #64748b);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.backLink:hover {
+  color: var(--sb-text-primary, #0f172a);
+}
+
+/* Banner — full-width, desktop/mobile show/hide */
+.banner {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bannerImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bannerDesktop {
+  display: block;
+}
+
+.bannerMobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bannerDesktop { display: none; }
+  .bannerMobile { display: block; }
+}
+
+/* Vertical rhythm between bannerOne and ProductBlock — applied only when
+   bannerOne is present so ProductBlock sits flush with the back-link otherwise. */
+.productBlockPadded {
+  padding: 32px 0;
+}
+
+@media (min-width: 640px) {
+  .productBlockPadded {
+    padding: 48px 0;
+  }
+}
+
+/* WhySubscribe */
+.whySectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--sb-text);
+  text-align: center;
+  margin: 0 0 32px !important;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .whyGrid { grid-template-columns: repeat(var(--why-cols, 4), 1fr); }
+}
+
+.whyCard {
+  background: var(--sb-bg);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  padding: 16px;
+  text-align: center;
+  transition: box-shadow 120ms;
+}
+
+.whyCard:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.whyIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--sb-savings-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 18px;
+}
+
+.whyIconImg {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.whyCardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-text);
+  margin: 0 0 4px !important;
+}
+
+.whyCardDesc {
+  font-size: 11px;
+  color: var(--sb-text-muted);
+  line-height: 1.5;
+  margin: 0 !important;
+}
+
+/* Accordion */
+.accordionSectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--sb-text);
+  text-align: center;
+  margin: 0 0 24px !important;
+}
+
+.accordionSubtitle {
+  font-size: 14px;
+  color: var(--sb-text-muted);
+  text-align: center;
+  margin: -16px 0 24px !important;
+}
+
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 768px;
+  margin: 0 auto;
+}
+
+.accordionItem {
+  background: var(--sb-bg);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  overflow: hidden;
+}
+
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.accordionHeaderTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-text);
+}
+
+.accordionChevron {
+  color: var(--sb-text-muted);
+  flex-shrink: 0;
+}
+
+.accordionBody {
+  padding: 0 16px 16px;
+}
+
+.accordionBodyText {
+  font-size: 12px;
+  color: var(--sb-text-secondary);
+  line-height: 1.6;
+  margin: 0 !important;
+}
+
+/* Footer */
+.footerLabel {
+  font-size: 10px;
+  color: var(--sb-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footerBrand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footerIcon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #4ade80, #059669);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.footerBrandText {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sb-text-secondary);
+}

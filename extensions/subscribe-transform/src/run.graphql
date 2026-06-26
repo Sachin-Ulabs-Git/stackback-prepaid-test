@@ -1,0 +1,31 @@
+query RunInput {
+  presentmentCurrencyRate  # For converting presentment prices to shop currency
+  cart {
+    lines {
+      id
+      # Consolidated cart properties (4 total instead of 17)
+      sb: attribute(key: "_sb") { value }
+      sbShip: attribute(key: "_sb_ship") { value }
+      sbEdit: attribute(key: "_sb_edit") { value }
+      selectedProducts: attribute(key: "_selected_products") { value }
+      cost {
+        amountPerQuantity {
+          currencyCode
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          id
+          plansConfig: metafield(namespace: "$app:subscribed", key: "plans_config") {
+            value
+          }
+        }
+      }
+    }
+  }
+  shop {
+    futureDeliveriesProduct: metafield(namespace: "$app:subscribed", key: "dummy_variant_id") {
+      value
+    }
+  }
+}

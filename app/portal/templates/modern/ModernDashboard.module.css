@@ -1,0 +1,80 @@
+@reference "../../styles/portal.css";
+
+.container {
+  @apply flex gap-4 max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6;
+}
+
+.content {
+  @apply flex-1 min-w-0;
+}
+
+.list {
+  @apply flex flex-col;
+}
+
+.errorBox {
+  @apply bg-red-50 border border-red-200 rounded-xl p-6 text-center;
+}
+
+.errorText {
+  @apply text-sm text-red-600;
+}
+
+/* Segmented sub-tab selector inside the merged Subscriptions & Orders pane. */
+.subTabs {
+  @apply inline-flex items-center bg-slate-100 rounded-xl p-1 gap-1 mb-5;
+}
+
+.subTab {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-slate-500 transition-colors;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.subTab:hover:not(.subTabActive) {
+  @apply text-slate-700;
+}
+
+.subTabActive {
+  @apply bg-slate-900 text-white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.subTabCount {
+  @apply text-[10px] font-bold leading-none rounded-full px-2 py-[3px] bg-slate-200 text-slate-500;
+}
+
+.subTabActive .subTabCount {
+  @apply bg-white/20 text-white;
+}
+
+.ordersHeader {
+  @apply flex items-center gap-2 mb-4;
+}
+
+.ordersHeaderIcon {
+  @apply text-slate-400;
+}
+
+.ordersHeaderTitle {
+  @apply text-sm font-bold text-slate-900;
+  margin: 0;
+}
+
+.ordersHeaderCount {
+  @apply text-xs text-slate-400;
+  margin-left: 2px;
+}
+
+.loadMoreBtn {
+  @apply w-full py-3 mt-2 rounded-lg text-xs font-semibold text-slate-600 border border-slate-200 hover:bg-slate-50 transition-colors;
+  background: white;
+  cursor: pointer;
+}
+
+.loadMoreBtn:disabled {
+  @apply text-slate-400;
+  cursor: default;
+}

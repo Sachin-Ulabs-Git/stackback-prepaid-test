@@ -1,0 +1,13 @@
+.banner {
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.bannerImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}

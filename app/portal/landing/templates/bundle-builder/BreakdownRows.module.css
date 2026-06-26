@@ -1,0 +1,27 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+.bold {
+  border-top: 1px solid var(--sb-border);
+  padding-top: 5px;
+}
+.label { color: var(--sb-text-muted); font-weight: 400; }
+.labelBold { color: var(--sb-text); font-weight: 600; }
+.value { color: var(--sb-text-muted); font-weight: 400; }
+.valueBold { color: var(--sb-text); font-weight: 700; }
+.strike { text-decoration: line-through; }
+.green { color: var(--sb-savings) !important; }
+.amber { color: var(--sb-warning, #d97706) !important; }
+.red { color: #b42318 !important; font-weight: 600; }
+.divider { border-top: 1px dashed var(--sb-border); margin: 8px 0 6px; }
+.multiplier {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sb-text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}

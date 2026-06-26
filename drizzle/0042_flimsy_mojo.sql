@@ -1,0 +1,1 @@
+ALTER TABLE "bundle" ADD COLUMN "is_flash_sale_bundle" boolean DEFAULT false NOT NULL;

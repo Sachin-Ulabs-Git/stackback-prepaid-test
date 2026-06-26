@@ -1,0 +1,28 @@
+{% comment %} One-time purchase widget — renders the buy-now option where this product is activated {% endcomment %}
+
+<div
+  id="sb-widget-onetime"
+  data-sb-widget
+  data-category="onetime"
+  data-product-handle="{{ product.handle }}"
+  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+  data-product-price="{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}"
+  data-currency="{{ shop.currency }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-taxes-included="{{ cart.taxes_included }}"
+>
+</div>
+
+<script type="module" src="/apps/stackback-portal/assets/portal-blocks.js"></script>
+<link rel="stylesheet" href="/apps/stackback-portal/assets/portal-assets.css">
+<link rel="stylesheet" href="/apps/stackback-portal/assets/portal-assets2.css">
+<link rel="stylesheet" href="/apps/stackback-portal/assets/portal-assets3.css">
+
+{% schema %}
+{
+  "name": "One-time Purchase",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": []
+}
+{% endschema %}

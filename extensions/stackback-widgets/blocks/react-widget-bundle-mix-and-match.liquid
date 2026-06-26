@@ -1,0 +1,28 @@
+{% comment %} Mix & Match bundles widget — renders only where an activated mix_and_match bundle covers this product {% endcomment %}
+
+<div
+  id="sb-widget-bundle-mix-and-match"
+  data-sb-widget
+  data-category="bundle-mix-and-match"
+  data-product-handle="{{ product.handle }}"
+  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+  data-product-price="{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}"
+  data-currency="{{ shop.currency }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-taxes-included="{{ cart.taxes_included }}"
+>
+</div>
+
+<script type="module" src="/apps/stackback-portal/assets/portal-blocks.js"></script>
+<link rel="stylesheet" href="/apps/stackback-portal/assets/portal-assets.css">
+<link rel="stylesheet" href="/apps/stackback-portal/assets/portal-assets2.css">
+<link rel="stylesheet" href="/apps/stackback-portal/assets/portal-assets3.css">
+
+{% schema %}
+{
+  "name": "Mix & Match Bundle",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": []
+}
+{% endschema %}

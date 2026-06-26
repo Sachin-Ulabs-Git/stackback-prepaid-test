@@ -1,0 +1,53 @@
+@reference "../../styles/portal.css";
+
+.container {
+  @apply my-6;
+}
+
+.header {
+  @apply flex items-center justify-between mb-3;
+}
+
+.title {
+  @apply text-sm font-bold text-slate-900;
+}
+
+.subtitle {
+  @apply text-[11px] text-slate-500;
+}
+
+.scrollBtns {
+  @apply flex gap-1;
+}
+
+.scrollBtn {
+  @apply p-1.5 rounded-full border border-slate-200 transition-colors;
+}
+
+.scrollBtnActive {
+  @apply hover:bg-slate-50 text-slate-600;
+}
+
+.scrollBtnDisabled {
+  @apply text-slate-300 cursor-default;
+}
+
+.scrollArea {
+  @apply flex gap-3 overflow-x-auto pb-1;
+  scrollbar-width: none;
+}
+
+.scrollArea::-webkit-scrollbar {
+  display: none;
+}
+
+.cardSlot {
+  @apply flex-shrink-0;
+  width: calc((100% - 18px) / 2.5);
+}
+
+@media (min-width: 768px) {
+  .cardSlot {
+    width: calc((100% - 36px) / 4);
+  }
+}

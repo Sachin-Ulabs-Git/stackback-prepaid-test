@@ -1,0 +1,309 @@
+.card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--sb-radius);
+  background: var(--sb-bg);
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+}
+.card.selected {
+  border: 2px solid var(--sb-primary);
+  background: var(--sb-input-bg, var(--sb-muted));
+}
+
+/* Group 7 preset: selectedCardState = "border-only" — keep border change,
+   drop fill so the card stays on the page-bg surface. */
+.card.selectedBorderOnly.selected {
+  background: var(--sb-bg);
+}
+
+/* Group 7 preset: productCardStyle = "landscape" — 4:3 image ratio
+   instead of the default 1:1 (square). Applied via .cardLandscape modifier
+   on the root. */
+.cardLandscape .imageWrap {
+  padding-top: 75%;
+}
+
+/* Row 1 — Image */
+.imageWrap {
+  position: relative;
+  padding-top: 100%;
+  background: var(--sb-muted);
+  overflow: hidden;
+}
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.imagePlaceholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--sb-text-muted);
+  background: var(--sb-muted);
+}
+.qtyBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  padding: 0 5px;
+  background: var(--sb-primary);
+  color: var(--sb-primary-fg, #fff);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.priceBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--sb-savings-subtle);
+  color: var(--sb-savings);
+  border: 1px solid var(--sb-savings-border);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--sb-radius-sm);
+}
+.freeBadge {
+  background: var(--sb-savings-subtle);
+  color: var(--sb-savings);
+  border-color: var(--sb-savings-border);
+}
+
+/* Group 7 preset: discountBadge = "pill-outline" — transparent bg, savings
+   stroke + text, fully rounded. */
+.priceBadgePillOutline {
+  background: transparent;
+  border-color: var(--sb-savings);
+  border-radius: 99px;
+}
+
+/* Group 7 preset: discountBadge = "minimal" — text only, no bg/border. */
+.priceBadgeMinimal {
+  background: transparent;
+  border-color: transparent;
+  padding: 2px 0;
+}
+
+/* Row 2 — Name + Price */
+.info {
+  padding: 0 10px 2px;
+}
+.name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sb-text);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.variantTitle {
+  font-size: 11px;
+  color: var(--sb-text-muted, #64748b);
+  line-height: 1.3;
+  margin-top: -2px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-text-muted);
+}
+.priceStrike {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sb-text-muted);
+  text-decoration: line-through;
+}
+.priceFree {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-savings);
+}
+.priceFlash {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ea580c;
+}
+.priceBadgeFlash {
+  background: #ea580c;
+  color: #ffffff;
+  border: 1px solid #ea580c;
+}
+
+/* Row 3 — Variants */
+.variants {
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.variantSelect {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--sb-radius-in);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sb-text);
+  background: var(--sb-bg);
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Group 7 preset: variantSelector = "chip" — text chips as siblings
+   instead of a native <select>. Wraps to multiple lines on narrow cards. */
+.variantChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.variantChip {
+  padding: 4px 10px;
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--sb-radius-sm);
+  background: var(--sb-bg);
+  color: var(--sb-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.variantChip:hover {
+  border-color: var(--sb-text-muted);
+}
+.variantChipActive {
+  border-color: var(--sb-primary);
+  background: var(--sb-primary-subtle);
+  color: var(--sb-text);
+}
+
+/* Row 4 — Stepper / Locked */
+.actions {
+  padding: 0 10px 10px;
+}
+.lockedBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 0;
+  border-radius: var(--sb-radius-in);
+  background: var(--sb-savings-subtle);
+  border: 1.5px solid var(--sb-savings-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sb-savings);
+}
+.lockedFree {
+  background: var(--sb-savings-subtle);
+  border-color: var(--sb-savings-border);
+  color: var(--sb-savings);
+}
+.stepper {
+  display: flex;
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--sb-radius-in);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.stepperActive {
+  border-color: var(--sb-primary);
+}
+.stepBtn {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  background: var(--sb-muted);
+  color: var(--sb-text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.stepBtn:disabled {
+  color: var(--sb-text-muted);
+  cursor: default;
+}
+.stepperActive .stepBtn:last-child {
+  background: var(--sb-primary);
+  color: var(--sb-primary-fg, #fff);
+}
+.stepVal {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-text);
+  background: var(--sb-bg);
+  line-height: 33px;
+  border-left: 1px solid var(--sb-border);
+  border-right: 1px solid var(--sb-border);
+}
+.boxFull {
+  font-size: 10.5px;
+  color: var(--sb-text-muted);
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* Sold-out variant — mirrors BundleProducts sold-out treatment in the widget. */
+.soldOutCard {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.soldOutCard .imageWrap {
+  filter: grayscale(1);
+}
+.soldOutChip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 999px;
+  z-index: 2;
+}
+.soldOutLocked {
+  font-size: 11px;
+  font-weight: 600;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 6px;
+  padding: 6px 10px;
+  text-align: center;
+}

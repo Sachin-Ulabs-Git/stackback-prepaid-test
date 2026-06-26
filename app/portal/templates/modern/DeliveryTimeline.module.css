@@ -1,0 +1,218 @@
+/* DeliveryTimeline — horizontal stepper with progress line */
+
+.wrapper {
+  margin-bottom: 32px;
+}
+
+/* Top bar: scroll arrows (left) + legend (right) */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.scrollButtons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scrollBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #0f172a;
+  transition: background 0.15s;
+}
+
+.scrollBtn:hover {
+  background: #f8fafc;
+}
+
+.scrollBtnDisabled {
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legendDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legendDotCompleted {
+  background: #10b981;
+}
+
+.legendDotInProgress {
+  background: #3b82f6;
+}
+
+.legendDotScheduled {
+  background: #cbd5e1;
+}
+
+/* Scroll container — hide scrollbar */
+.scrollContainer {
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* Track (holds nodes + lines) */
+.track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+/* Background line behind nodes */
+.lineBg {
+  position: absolute;
+  top: 24px; /* center of 40px circle + 4px padding-top */
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: #e2e8f0;
+  pointer-events: none;
+}
+
+/* Green progress line */
+.lineProgress {
+  position: absolute;
+  top: 24px;
+  left: 8%;
+  height: 2px;
+  background: #34d399;
+  pointer-events: none;
+  transition: width 0.3s;
+}
+
+/* Individual node */
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  flex: 1;
+  min-width: 90px;
+  transition: transform 0.15s;
+}
+
+.nodeActive {
+  transform: scale(1.05);
+}
+
+/* Circle */
+.circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.circleCompleted {
+  background: #10b981;
+}
+
+.circleInProgress {
+  background: #3b82f6;
+  box-shadow: 0 0 0 4px #bfdbfe;
+}
+
+.circleScheduled {
+  background: #e2e8f0;
+}
+
+/* Status label */
+.statusLabel {
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.statusCompleted {
+  color: #059669;
+}
+
+.statusInProgress {
+  color: #2563eb;
+}
+
+.statusScheduled {
+  color: #64748b;
+}
+
+/* Delivery label */
+.deliveryLabel {
+  font-size: 10px;
+  font-weight: 500;
+  color: #0f172a;
+  margin-top: 2px;
+  text-align: center;
+}
+
+/* Date label */
+.dateLabel {
+  font-size: 9px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Freebie badge */
+.freebieBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  border-radius: 9999px;
+  padding: 2px 6px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* No freebies text */
+.noFreebies {
+  font-size: 9px;
+  color: #94a3b8;
+  margin-top: 4px;
+  text-align: center;
+}

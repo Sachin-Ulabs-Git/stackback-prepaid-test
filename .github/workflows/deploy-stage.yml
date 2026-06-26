@@ -1,0 +1,226 @@
+name: Deploy to Stage
+
+on:
+  push:
+    branches: [stage]
+  workflow_dispatch:
+
+env:
+  AWS_REGION: ap-south-1
+  ECR_REPOSITORY_APP: ulabs-subscription-app-stage-app
+  ECS_CLUSTER: ulabs-subscription-app-stage
+  ECS_SERVICE_APP: ulabs-subscription-app-stage-app
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run database migrations for Stage
+        env:
+          DATABASE_URL: ${{ secrets.STAGE_DATABASE_URL }}
+        run: |
+          echo "🗄️ Running database migrations for Stage environment..."
+          npm run db:migrate:stage
+          echo "✅ Database migrations completed successfully!"
+
+      - name: Seed portal templates for Stage
+        env:
+          DATABASE_URL: ${{ secrets.STAGE_DATABASE_URL }}
+        run: |
+          echo "🎨 Seeding portal templates for Stage environment..."
+          npm run seed:portal-templates:stage
+          echo "✅ Portal templates seeded successfully!"
+
+      - name: Seed email templates for Stage
+        env:
+          DATABASE_URL: ${{ secrets.STAGE_DATABASE_URL }}
+        run: |
+          echo "📧 Seeding email templates for Stage environment..."
+          npm run seed:email-templates:stage
+          echo "✅ Email templates seeded successfully!"
+
+      - name: Seed landing templates for Stage
+        env:
+          DATABASE_URL: ${{ secrets.STAGE_DATABASE_URL }}
+        run: |
+          echo "📄 Seeding landing page templates for Stage environment..."
+          npm run seed:landing-templates:stage
+          echo "✅ Landing page templates seeded successfully!"
+
+      - name: Seed widget templates for Stage
+        env:
+          DATABASE_URL: ${{ secrets.STAGE_DATABASE_URL }}
+        run: |
+          echo "🧩 Seeding widget templates for Stage environment..."
+          npm run seed:widget-templates:stage
+          echo "✅ Widget templates seeded successfully!"
+
+      - name: Seed WhatsApp templates for Stage
+        env:
+          DATABASE_URL: ${{ secrets.STAGE_DATABASE_URL }}
+        run: |
+          echo "📱 Seeding WhatsApp templates for Stage environment..."
+          npm run seed:whatsapp-templates:stage
+          echo "✅ WhatsApp templates seeded successfully!"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.STAGE_AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.STAGE_AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.5.0
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Get git commit hash
+        id: git-hash
+        run: echo "hash=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      - name: Build and push app image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ steps.git-hash.outputs.hash }}
+        run: |
+          # Build app image with environment-specific build args
+          docker build -f Dockerfile.prod \
+            --build-arg SHOPIFY_APP_URL=https://stage.stackback.ai \
+            --build-arg HOST=0.0.0.0 \
+            --build-arg NODE_ENV=production \
+            --build-arg SHOPIFY_APP_TITLE="StackBack Stage" \
+            --build-arg SHOPIFY_APP_HANDLE="stackback-stage" \
+            --build-arg REDIS_URL=redis://redis.ulabs-subscription-app-stage.local:6379 \
+            -t $ECR_REGISTRY/$ECR_REPOSITORY_APP:$IMAGE_TAG .
+          
+          # Push app image
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY_APP:$IMAGE_TAG
+          
+          echo "✅ App image pushed: $ECR_REGISTRY/$ECR_REPOSITORY_APP:$IMAGE_TAG"
+
+      - name: Deploy with Terraform
+        env:
+          IMAGE_TAG: ${{ steps.git-hash.outputs.hash }}
+          TF_VAR_image_tag: ${{ steps.git-hash.outputs.hash }}
+          # GitHub Secrets Flow: Pass stage-specific secrets as TF_VAR_* environment variables
+          TF_VAR_supabase_url: ${{ secrets.STAGE_SUPABASE_URL }}
+          TF_VAR_supabase_anon_key: ${{ secrets.STAGE_SUPABASE_ANON_KEY }}
+          TF_VAR_supabase_service_role_key: ${{ secrets.STAGE_SUPABASE_SERVICE_ROLE_KEY }}
+          TF_VAR_shopify_api_key: ${{ secrets.STAGE_SHOPIFY_API_KEY }}
+          TF_VAR_shopify_api_secret: ${{ secrets.STAGE_SHOPIFY_API_SECRET }}
+          TF_VAR_database_url: ${{ secrets.STAGE_DATABASE_URL }}
+          TF_VAR_shopify_app_title: "StackBack Stage"
+          TF_VAR_aws_ses_region: ${{ secrets.STAGE_AWS_SES_REGION }}
+          TF_VAR_aws_ses_from_email: ${{ secrets.STAGE_AWS_SES_FROM_EMAIL }}
+          TF_VAR_aws_access_key_id: ${{ secrets.STAGE_AWS_SES_ACCESS_KEY_ID }}
+          TF_VAR_aws_secret_access_key: ${{ secrets.STAGE_AWS_SES_SECRET_ACCESS_KEY }}
+          TF_VAR_aws_ses_config_set: ${{ secrets.STAGE_AWS_SES_CONFIG_SET }}
+          TF_VAR_shopify_app_id: ${{ secrets.STAGE_SHOPIFY_APP_ID }}
+          TF_VAR_shopify_billing_test: "true"
+          TF_VAR_whatsapp_master_key: ${{ secrets.STAGE_WHATSAPP_MASTER_KEY }}
+          TF_VAR_meta_app_secret: ${{ secrets.STAGE_META_APP_SECRET }}
+          TF_VAR_meta_webhook_verify_token: ${{ secrets.STAGE_META_WEBHOOK_VERIFY_TOKEN }}
+        run: |
+          cd terraform
+          
+          # Initialize Terraform
+          terraform init
+          
+          # Select stage workspace (this determines which .env file to read)
+          terraform workspace select stage || terraform workspace new stage
+          
+          # Verify workspace and configuration
+          echo "🔍 Verifying environment configuration..."
+          terraform validate
+          
+          # Plan deployment with .env file values
+          echo "📋 Planning deployment..."
+          terraform plan -var-file="environments/stage.tfvars"
+          
+          # Apply deployment (auto-approve for CI/CD)
+          echo "🚀 Applying deployment..."
+          terraform apply -var-file="environments/stage.tfvars" -auto-approve
+
+      - name: Force ECS service update
+        env:
+          IMAGE_TAG: ${{ steps.git-hash.outputs.hash }}
+        run: |
+          # Force update app service to pull new image
+          echo "🔄 Updating ECS service..."
+          aws ecs update-service \
+            --cluster $ECS_CLUSTER \
+            --service $ECS_SERVICE_APP \
+            --force-new-deployment
+          
+          # Wait for app service to stabilize
+          echo "⏳ Waiting for service to stabilize..."
+          aws ecs wait services-stable \
+            --cluster $ECS_CLUSTER \
+            --services $ECS_SERVICE_APP \
+            --cli-read-timeout 900 \
+            --cli-connect-timeout 60
+
+      - name: Validate deployment
+        env:
+          IMAGE_TAG: ${{ steps.git-hash.outputs.hash }}
+        run: |
+          # Check service health
+          echo "🏥 Checking service health..."
+          SERVICE_STATUS=$(aws ecs describe-services \
+            --cluster $ECS_CLUSTER \
+            --services $ECS_SERVICE_APP \
+            --query "services[0].{DesiredCount:desiredCount,RunningCount:runningCount,Status:status}" \
+            --output json)
+          
+          echo "Service Status: $SERVICE_STATUS"
+          
+          # Test health endpoint
+          echo "🌐 Testing application health..."
+          for i in {1..30}; do
+            if curl -f -s https://stage.stackback.ai/healthz > /dev/null; then
+              echo "✅ Health check passed!"
+              break
+            else
+              echo "⏳ Health check attempt $i/30 failed, retrying in 10s..."
+              sleep 10
+            fi
+            
+            if [ $i -eq 30 ]; then
+              echo "❌ Health check failed after 30 attempts"
+              exit 1
+            fi
+          done
+
+      - name: Deployment summary
+        env:
+          IMAGE_TAG: ${{ steps.git-hash.outputs.hash }}
+        run: |
+          echo "🎉 Deployment completed successfully!"
+          echo "📦 Image: ${{ steps.login-ecr.outputs.registry }}/$ECR_REPOSITORY_APP:$IMAGE_TAG"
+          echo "🔗 Application: https://stage.stackback.ai"
+          echo "🏥 Health: https://stage.stackback.ai/healthz"
+          
+          # Final service status
+          echo "📊 Final Service Status:"
+          aws ecs describe-services \
+            --cluster $ECS_CLUSTER \
+            --services $ECS_SERVICE_APP \
+            --query "services[*].{Name:serviceName,DesiredCount:desiredCount,RunningCount:runningCount,Status:status}" \
+            --output table

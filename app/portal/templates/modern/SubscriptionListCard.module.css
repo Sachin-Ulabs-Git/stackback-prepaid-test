@@ -1,0 +1,138 @@
+@reference "../../styles/portal.css";
+
+.card {
+  @apply bg-white rounded-xl border-2 p-4 sm:p-5 mb-4;
+}
+
+.paymentBanner {
+  @apply flex items-center justify-between gap-3 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2.5 mb-4;
+}
+
+.paymentBannerLeft {
+  @apply flex items-center gap-2;
+}
+
+.paymentIcon {
+  @apply text-amber-600 shrink-0;
+}
+
+.paymentText {
+  @apply text-xs font-medium text-amber-800;
+}
+
+.paymentAmount {
+  @apply font-bold;
+}
+
+.payNowBtn {
+  @apply px-3 py-1.5 bg-amber-600 text-white text-xs font-semibold rounded-lg hover:bg-amber-700 transition-colors shrink-0;
+}
+
+.headerRow {
+  @apply flex items-start justify-between gap-2 mb-2.5;
+}
+
+.headerLeft {
+  @apply flex items-center gap-2 flex-wrap min-w-0;
+}
+
+.subId {
+  @apply text-sm font-bold text-slate-900;
+}
+
+.viewBtn {
+  @apply px-4 py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors shrink-0;
+}
+
+.badgeRow {
+  @apply flex items-center gap-1.5 mb-2 flex-wrap;
+}
+
+.tagBadge {
+  @apply px-2.5 py-0.5 text-[10px] font-medium bg-slate-100 text-slate-600 rounded-full border border-slate-200;
+}
+
+.freebieBadge {
+  @apply px-2.5 py-0.5 text-[10px] font-medium bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200 inline-flex items-center gap-1;
+}
+
+.orderInfo {
+  @apply text-xs text-slate-500 mb-0.5;
+}
+
+.orderValue {
+  @apply font-semibold text-slate-800;
+}
+
+.frequency {
+  @apply text-xs text-slate-500 mb-4;
+}
+
+.carouselWrap {
+  @apply relative;
+}
+
+.carouselScroll {
+  @apply flex gap-3 overflow-x-auto pb-1;
+  scrollbar-width: none;
+}
+
+.carouselBtn {
+  @apply absolute top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center hover:bg-slate-50;
+}
+
+.carouselBtnLeft {
+  @apply left-0 -ml-2;
+}
+
+.carouselBtnRight {
+  @apply right-0 -mr-2;
+}
+
+.productGrid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-3;
+}
+
+.productItem {
+  @apply flex items-center gap-3 p-3 bg-slate-50 rounded-xl;
+}
+
+.productItemCarousel {
+  @apply min-w-[280px] w-[280px] shrink-0;
+}
+
+.productImg {
+  @apply w-14 h-14 rounded-lg object-cover bg-white shrink-0;
+}
+
+.productInfo {
+  @apply flex-1 min-w-0;
+}
+
+.productTitle {
+  @apply text-xs font-medium text-slate-900 line-clamp-2 mb-0.5;
+}
+
+.productVariant {
+  @apply text-[10px] text-slate-500 line-clamp-1;
+}
+
+.productQty {
+  @apply text-[10px] text-slate-500;
+}
+
+.priceRow {
+  @apply flex items-center gap-1.5 mt-1;
+}
+
+.priceOriginal {
+  @apply text-[10px] text-slate-400 line-through;
+}
+
+.priceCurrent {
+  @apply text-xs font-bold text-slate-900;
+}
+
+.discountBadge {
+  @apply text-[9px] font-bold bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded;
+}

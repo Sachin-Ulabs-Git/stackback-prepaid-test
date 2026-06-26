@@ -1,0 +1,145 @@
+@reference "../../../styles/portal.css";
+
+.wrapper {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  border-radius: calc(var(--sb-radius, 12px) - 2px);
+  background: var(--sb-bg, #fff);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-radius 0.1s;
+}
+
+.triggerOpen {
+  border-radius: calc(var(--sb-radius, 12px) - 2px) calc(var(--sb-radius, 12px) - 2px) 0 0;
+}
+
+.label {
+  font-size: calc(13.5px * var(--sb-font-scale, 1));
+  font-weight: 500;
+  color: var(--sb-text-secondary, #64748b);
+}
+
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  font-size: calc(11.5px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  color: var(--sb-savings, #16a34a);
+  background: var(--sb-savings-subtle, #f0fdf4);
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid #bbf7d0;
+}
+
+.chevron {
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  color: var(--sb-text-muted, #94a3b8);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--sb-bg, #fff);
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  border-top: 1px solid var(--sb-muted, #f1f5f9);
+  border-radius: 0 0 calc(var(--sb-radius, 12px) - 2px) calc(var(--sb-radius, 12px) - 2px);
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--sb-muted, #f1f5f9);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.itemSelected {
+  background: var(--sb-muted, #f8fafc);
+  box-shadow: inset 0 0 0 2px var(--sb-border-strong, #0f172a);
+}
+
+/* ── Card state: border-only ── */
+:global([data-card-style="border-only"]) .itemSelected {
+  background: var(--sb-bg, #fff);
+}
+
+.itemLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--sb-border, #cbd5e1);
+  flex-shrink: 0;
+  transition: border 0.15s;
+}
+
+.radioChecked {
+  border: 4px solid var(--sb-primary, #0f172a);
+}
+
+.itemName {
+  font-size: calc(13px * var(--sb-font-scale, 1));
+  font-weight: 400;
+  color: var(--sb-text, #0f172a);
+}
+
+.itemNameSelected {
+  font-weight: 700;
+}
+
+.itemDiscount {
+  font-size: calc(11.5px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  color: var(--sb-savings, #16a34a);
+  background: var(--sb-savings-subtle, #f0fdf4);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+/* ── Badge style: pill-outline ── */
+:global([data-badge-style="pill-outline"]) .badge,
+:global([data-badge-style="pill-outline"]) .itemDiscount {
+  background: transparent;
+  border: 1.5px solid var(--sb-savings, #16a34a);
+}
+/* ── Badge style: minimal ── */
+:global([data-badge-style="minimal"]) .badge,
+:global([data-badge-style="minimal"]) .itemDiscount {
+  background: transparent;
+  border: none;
+  padding: 0;
+}

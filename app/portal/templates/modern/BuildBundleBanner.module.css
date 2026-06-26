@@ -1,0 +1,35 @@
+@reference "../../styles/portal.css";
+
+.banner {
+  @apply rounded-xl overflow-hidden p-8 mb-6 relative;
+  background: linear-gradient(to right, #fef3c7, #fffbeb);
+}
+
+.title {
+  @apply text-2xl font-bold text-slate-900 mb-2;
+  margin-top: 0;
+}
+
+.subtitle {
+  @apply text-sm text-slate-600 mb-4;
+  margin-top: 0;
+  line-height: 1.4;
+}
+
+.cta {
+  @apply px-5 py-2.5 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors;
+  border: none;
+  cursor: pointer;
+}
+
+.imageRow {
+  @apply absolute right-8 gap-2 hidden sm:flex;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.image {
+  @apply w-16 h-16 rounded-lg object-cover;
+}

@@ -1,0 +1,69 @@
+@reference "../../../styles/portal.css";
+
+.container { margin-top: 16px; }
+
+.divider { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.dividerLine { flex: 1; height: 1px; background: var(--sb-muted, #f1f5f9); }
+.dividerText { font-size: calc(10.5px * var(--sb-font-scale, 1)); color: var(--sb-text-muted, #94a3b8); font-weight: 600; letter-spacing: 0.4px; }
+
+.cards { display: flex; gap: 8px; }
+
+.card {
+  flex: 1;
+  border-radius: var(--sb-radius, 12px);
+  padding: 12px 10px;
+  cursor: pointer;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cardOnetime { border: 1.5px solid var(--sb-border, #e2e8f0); background: var(--sb-bg, #fff); }
+.cardOnetimeSelected { border: 2px solid var(--sb-border-strong, #0f172a); background: var(--sb-muted, #f8fafc); }
+.cardSubscribe { border: 1.5px solid var(--sb-border, #e2e8f0); background: var(--sb-bg, #fff); }
+.cardSubscribeSelected { border: 2px solid var(--sb-border-strong, #0f172a); background: var(--sb-muted, #f8fafc); }
+
+.accentBar {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--sb-accent, #7c3aed), #a855f7);
+  transition: opacity 0.15s;
+}
+
+.radio {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--sb-border, #cbd5e1); transition: border 0.15s;
+  margin: 0 auto 6px;
+}
+.radioOnetimeChecked { border: 5px solid var(--sb-primary, #0f172a); }
+.radioSubscribeChecked { border: 5px solid var(--sb-accent, #7c3aed); }
+
+.label { font-size: calc(12.5px * var(--sb-font-scale, 1)); font-weight: 700; color: var(--sb-text, #0f172a); }
+
+.priceOnetime { font-size: calc(12px * var(--sb-font-scale, 1)); font-weight: 700; color: var(--sb-text, #0f172a); margin-top: 4px; }
+.priceSubscribe {
+  font-size: calc(10.5px * var(--sb-font-scale, 1)); font-weight: 700; color: var(--sb-savings, #16a34a);
+  background: var(--sb-savings-subtle, #f0fdf4); padding: 2px 7px; border-radius: 6px;
+  display: inline-block; margin-top: 4px;
+}
+
+.note { font-size: calc(10.5px * var(--sb-font-scale, 1)); color: var(--sb-text-secondary, #64748b); margin-top: 4px; }
+
+/* ── Badge style: pill-outline ── */
+:global([data-badge-style="pill-outline"]) .priceSubscribe {
+  background: transparent;
+  border: 1.5px solid var(--sb-savings, #16a34a);
+  border-radius: 99px;
+}
+/* ── Badge style: minimal ── */
+:global([data-badge-style="minimal"]) .priceSubscribe {
+  background: transparent;
+  padding: 0;
+}
+
+/* ── Card state: border-only ── */
+:global([data-card-style="border-only"]) .cardOnetimeSelected {
+  background: var(--sb-bg, #fff);
+}
+:global([data-card-style="border-only"]) .cardSubscribeSelected {
+  background: var(--sb-bg, #fff);
+}

@@ -1,0 +1,37 @@
+@reference "../../styles/portal.css";
+
+.container {
+  @apply md:hidden flex gap-2 overflow-x-auto py-3 mb-2;
+  scrollbar-width: none;
+}
+
+.container::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  @apply px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors no-underline;
+  border: none;
+  cursor: pointer;
+}
+
+.active {
+  @apply bg-lime-300 text-slate-900;
+}
+
+.inactive {
+  @apply bg-slate-100 text-slate-500;
+}
+
+.flashActive {
+  @apply bg-orange-100 text-orange-900;
+}
+
+.flashInactive {
+  @apply bg-orange-50 text-orange-600;
+}
+
+.flameIcon {
+  @apply inline mr-1;
+  margin-top: -2px;
+}

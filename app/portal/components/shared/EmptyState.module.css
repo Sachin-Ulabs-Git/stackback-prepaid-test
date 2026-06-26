@@ -1,0 +1,21 @@
+@reference "../../styles/portal.css";
+
+.container {
+  @apply flex flex-col items-center justify-center py-16 gap-3 text-center;
+}
+
+.iconWrap {
+  @apply w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-2;
+}
+
+.icon {
+  @apply text-slate-400;
+}
+
+.title {
+  @apply text-lg font-semibold text-slate-900;
+}
+
+.description {
+  @apply text-sm text-slate-500 max-w-sm;
+}

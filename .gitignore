@@ -1,0 +1,71 @@
+node_modules
+
+/.cache
+/build
+/app/build
+/public/build/
+/public/portal/
+/public/_dev
+/app/public/build
+/prisma/dev.sqlite
+/prisma/dev.sqlite-journal
+database.sqlite
+
+.env
+.env.*
+!.env.example
+!.env.template
+!*.env.template
+
+# Environment-specific credentials
+environments/
+
+
+
+/extensions/*/dist
+
+# Ignore shopify files created during app dev
+.shopify/*
+.shopify.lock
+# Active Shopify CLI config — content differs per environment.
+# Named configs (shopify.app.<name>.toml) remain tracked.
+shopify.app.toml
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfstate.d/
+*.tfplan
+.terraform/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+tmpclaude-*
+
+# Playwright
+e2e/.auth/
+test-results/
+playwright-report/
+blob-report/
+
+# Large binary data
+.axon/

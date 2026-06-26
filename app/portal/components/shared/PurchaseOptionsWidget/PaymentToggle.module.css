@@ -1,0 +1,35 @@
+@reference "../../../styles/portal.css";
+
+.container {
+  display: flex;
+  background: var(--sb-muted, #f8fafc);
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  border-radius: calc(var(--sb-radius, 12px) - 2px);
+  padding: 3px;
+  margin-bottom: 14px;
+}
+
+.btn {
+  flex: 1;
+  padding: 9px 0;
+  border: none;
+  border-radius: calc(var(--sb-radius, 12px) - 4px);
+  cursor: pointer;
+  font-size: calc(12.5px * var(--sb-font-scale, 1));
+  font-family: inherit;
+  color: var(--sb-text-secondary, #64748b);
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.selected {
+  font-weight: 700;
+  background: var(--sb-primary, #0f172a);
+  color: var(--sb-bg, #fff);
+}
+
+.unselected {
+  font-weight: 500;
+  background: transparent;
+  color: var(--sb-text-secondary, #64748b);
+}

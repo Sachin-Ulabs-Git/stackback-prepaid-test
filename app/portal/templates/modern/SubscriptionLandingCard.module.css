@@ -1,0 +1,149 @@
+/* Subscription landing card — matches spec in Specs/landing-pages/subscription-landing-card.md. */
+
+.card {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: var(--portal-font, "Inter"), system-ui, sans-serif;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Image with overlays ── */
+.imageWrap {
+  position: relative;
+  aspect-ratio: 1;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
+.discountPill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #059669;
+  border: 1.5px solid #059669;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+
+.ratingPill {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.ratingValue {
+  line-height: 1;
+}
+
+.reviewCount {
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ── Body ── */
+.body {
+  padding: 12px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.priceBlock {
+  margin-top: auto;
+}
+
+.mrp {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.savings {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #059669;
+}
+
+.savingsText {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #059669;
+}
+
+/* ── CTA ── */
+.ctaWrap {
+  padding: 0 12px 12px;
+}
+
+.cta {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 8px;
+  background: var(--portal-btn-bg, #0f172a);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--portal-btn-text, #ffffff);
+  transition: opacity 0.15s;
+}
+
+.card:hover .cta {
+  opacity: 0.9;
+}

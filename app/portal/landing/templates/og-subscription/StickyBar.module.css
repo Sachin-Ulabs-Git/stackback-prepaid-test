@@ -1,0 +1,219 @@
+.bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--sb-bg);
+  border-top: 1px solid var(--sb-border);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.barInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .barInner { padding: 0 24px; }
+}
+
+/* Expandable breakdown */
+.breakdown {
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+
+.breakdownRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+.breakdownLabel { color: var(--sb-text-muted); }
+.breakdownLabelBold { font-weight: 600; color: var(--sb-text); }
+.breakdownValue { color: var(--sb-text-muted); }
+.breakdownValueBold { font-weight: 700; color: var(--sb-text); }
+.breakdownValueStrike { text-decoration: line-through; }
+.breakdownValueGreen { color: var(--sb-savings); font-weight: 600; }
+.breakdownValueAmber { color: var(--sb-alert-warning); font-weight: 600; }
+.breakdownValueRed { color: #b42318; font-weight: 700; }
+
+.breakdownBoldRow {
+  border-top: 1px solid var(--sb-muted);
+  padding-top: 4px;
+  margin-top: 4px;
+}
+
+.breakdownDivider {
+  border-top: 1px dashed var(--sb-border);
+  margin: 8px 0;
+}
+
+.breakdownMultiplier {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sb-text-muted);
+  margin-bottom: 4px;
+}
+
+@media (min-width: 640px) {
+  .breakdownFloating {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: 384px;
+    background: var(--sb-bg);
+    border: 1px solid var(--sb-border);
+    border-radius: var(--sb-radius);
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.12);
+    padding: 16px;
+  }
+}
+
+/* Main bar row */
+.mainRow {
+  padding: 12px 0;
+}
+
+.mobileTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 640px) {
+  .mobileTopRow { display: none; }
+}
+
+.mobileLabel {
+  font-size: 12px;
+  color: var(--sb-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mainRowInner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chevronBtn {
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--sb-text-muted);
+  transition: transform 200ms;
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+}
+
+.variantThumb {
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--sb-radius) - 4px);
+  border: 1px solid var(--sb-border);
+  object-fit: cover;
+  flex-shrink: 0;
+  display: none;
+}
+
+.desktopInfo {
+  flex: 1;
+  min-width: 0;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .variantThumb { display: block; }
+  .desktopInfo { display: block; }
+}
+
+.desktopTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktopSub {
+  font-size: 12px;
+  color: var(--sb-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priceArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .priceArea { flex: none; }
+}
+
+.priceOriginal {
+  font-size: 11px;
+  color: var(--sb-text-muted);
+  text-decoration: line-through;
+}
+
+.priceCurrent {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+
+.priceDiscount {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sb-savings);
+  background: var(--sb-savings-subtle);
+  padding: 2px 6px;
+  border-radius: calc(var(--sb-radius) / 3);
+}
+
+.subscribeBtn {
+  padding: 10px 20px;
+  border-radius: calc(var(--sb-radius) - 4px);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  background: var(--sb-primary);
+  color: #fff;
+  transition: background 120ms;
+}
+
+.subscribeBtn:hover {
+  opacity: 0.9;
+}
+
+.subscribeBtnDisabled {
+  background: var(--sb-border);
+  color: var(--sb-text-muted);
+  cursor: not-allowed;
+}
+
+.subscribeBtnLoading {
+  opacity: 0.7;
+  cursor: wait;
+}

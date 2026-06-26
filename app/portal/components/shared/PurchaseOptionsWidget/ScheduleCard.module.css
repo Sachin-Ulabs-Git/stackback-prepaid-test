@@ -1,0 +1,228 @@
+@reference "../../../styles/portal.css";
+
+.card {
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 8px;
+  border-radius: var(--sb-radius, 12px);
+  padding: 12px 14px;
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  background: var(--sb-bg, #fff);
+  transition: border-color 0.15s;
+}
+
+.cardSelected {
+  border: 2px solid var(--sb-border-strong, #0f172a);
+  background: var(--sb-muted, #f8fafc);
+}
+
+.tag {
+  position: absolute;
+  top: -1px;
+  right: 12px;
+  color: #fff;
+  font-size: calc(9.5px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 0 0 8px 8px;
+}
+
+.mainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leftSide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--sb-border, #cbd5e1);
+  flex-shrink: 0;
+  transition: border 0.15s;
+}
+
+.radioChecked {
+  border: 5px solid var(--sb-primary, #0f172a);
+}
+
+.title {
+  font-size: calc(13.5px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  color: var(--sb-text, #0f172a);
+}
+
+.freq {
+  font-size: calc(12px * var(--sb-font-scale, 1));
+  font-weight: 500;
+  color: var(--sb-text-secondary, #64748b);
+  margin-top: 1px;
+}
+
+.deliveries {
+  font-size: calc(11.5px * var(--sb-font-scale, 1));
+  color: var(--sb-text-secondary, #64748b);
+  margin-top: 1px;
+}
+
+.discount {
+  background: var(--sb-savings-subtle, #f0fdf4);
+  color: var(--sb-savings, #16a34a);
+  font-size: calc(12px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.stepper {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepperLabel {
+  flex: 1;
+  font-size: calc(12px * var(--sb-font-scale, 1));
+  color: var(--sb-text-secondary, #64748b);
+}
+
+.stepperRange {
+  display: block;
+  font-size: calc(10.5px * var(--sb-font-scale, 1));
+  color: var(--sb-text-muted, #94a3b8);
+  margin-top: 1px;
+}
+
+.stepperWrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stepperBtn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  font-size: calc(16px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  font-family: inherit;
+  text-align: center;
+}
+
+.stepperBtnActive {
+  background: var(--sb-muted, #f1f5f9);
+  color: var(--sb-text, #0f172a);
+  cursor: pointer;
+}
+
+.stepperBtnDisabled {
+  background: transparent;
+  color: #cbd5e1;
+  cursor: default;
+}
+
+.stepperVal {
+  width: 32px;
+  text-align: center;
+  font-size: calc(14px * var(--sb-font-scale, 1));
+  font-weight: 800;
+  color: var(--sb-text, #0f172a);
+}
+
+/* ── Badge style: pill-outline ── */
+:global([data-badge-style="pill-outline"]) .discount {
+  background: transparent;
+  border: 1.5px solid var(--sb-savings, #16a34a);
+  border-radius: 99px;
+}
+/* ── Badge style: minimal ── */
+:global([data-badge-style="minimal"]) .discount {
+  background: transparent;
+  padding: 0;
+}
+
+/* ── Card state: border-only ── */
+:global([data-card-style="border-only"]) .cardSelected {
+  background: var(--sb-bg, #fff);
+}
+
+.rewardPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(11.5px * var(--sb-font-scale, 1));
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.rewardPillActive {
+  cursor: pointer;
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.rewardPillInactive {
+  cursor: default;
+  background: var(--sb-muted, #f8fafc);
+  color: var(--sb-text-muted, #94a3b8);
+  border: 1px solid var(--sb-border, #e2e8f0);
+}
+
+.rewardDetails {
+  margin-top: 8px;
+  border-top: 1px dashed var(--sb-border, #e2e8f0);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rewardRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rewardImg {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background: var(--sb-muted, #f8fafc);
+  border: 1px solid var(--sb-border, #e2e8f0);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.rewardName {
+  font-size: calc(11.5px * var(--sb-font-scale, 1));
+  font-weight: 600;
+  color: var(--sb-text, #0f172a);
+}
+
+.rewardVariant {
+  font-size: calc(11px * var(--sb-font-scale, 1));
+  color: var(--sb-text-secondary, #64748b);
+}
+
+.rewardTrigger {
+  font-size: calc(10px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  color: #b45309;
+  background: #fffbeb;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid #fde68a;
+  white-space: nowrap;
+}

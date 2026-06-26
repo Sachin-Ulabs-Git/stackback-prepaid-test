@@ -1,0 +1,13 @@
+@reference "../../styles/portal.css";
+
+.container {
+  @apply flex flex-col gap-4 p-4;
+}
+
+.loading {
+  @apply flex items-center justify-center py-12 text-sm text-slate-500;
+}
+
+.error {
+  @apply text-center py-8 text-sm text-red-500;
+}

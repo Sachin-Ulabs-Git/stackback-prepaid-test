@@ -1,0 +1,55 @@
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.loading, .error, .empty {
+  text-align: center;
+  padding: 40px 16px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.error {
+  color: #ef4444;
+}
+
+/* Content area below sticky FocusBar */
+.content {
+  padding: 16px;
+}
+
+/* Delivery groups */
+.deliveryGroup {
+  margin-bottom: 8px;
+}
+
+.groupTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.groupTitlePast {
+  color: #94a3b8;
+}
+
+.dotGreen {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  display: inline-block;
+}
+
+.dotGrey {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  display: inline-block;
+}

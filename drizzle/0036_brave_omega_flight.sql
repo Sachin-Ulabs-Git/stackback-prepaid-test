@@ -1,0 +1,1 @@
+ALTER TABLE "shop_landing_pages" ADD COLUMN "product_handle" text;

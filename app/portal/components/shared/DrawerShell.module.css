@@ -1,0 +1,48 @@
+@reference "../../styles/portal.css";
+
+/* z-[60] sits above the flash-sale page's sticky hero timer (.hero z-index: 50
+   in FlashSalePage.module.css, which itself needs to beat PortalHeader z-30).
+   Without this, opening the cart over a flash-sale page left the sticky
+   countdown bar visibly bleeding over the drawer overlay. */
+.overlay {
+  @apply fixed inset-0 z-[60] flex justify-end;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.panel {
+  @apply relative w-full bg-white h-full flex flex-col overflow-hidden;
+  max-width: 28rem;
+  animation: slideIn 0.25s ease-out;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.header {
+  @apply flex items-center gap-3 px-5 py-4 bg-white shrink-0 border-b border-slate-200;
+}
+
+.backBtn {
+  @apply p-1 rounded hover:bg-slate-100;
+}
+
+.title {
+  @apply text-base font-semibold text-slate-900 flex-1 truncate;
+}
+
+.closeBtn {
+  @apply p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-600;
+}
+
+.content {
+  @apply flex-1 overflow-y-auto;
+}
+
+.footer {
+  @apply shrink-0 border-t border-slate-200 bg-white;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.07);
+}

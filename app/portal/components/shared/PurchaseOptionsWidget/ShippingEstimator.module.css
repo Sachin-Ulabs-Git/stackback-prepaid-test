@@ -1,0 +1,186 @@
+@reference "../../../styles/portal.css";
+
+.container {
+  border-top: 1px solid var(--sb-muted, #f1f5f9);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.containerPulse {
+  ring: 2px solid #fbbf24;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.headerText {
+  font-size: calc(12.5px * var(--sb-font-scale, 1));
+  font-weight: 500;
+}
+
+.headerResolved { color: var(--sb-savings, #16a34a); }
+.headerPending { color: var(--sb-text-secondary, #64748b); }
+.headerPulsing { color: #d97706; }
+
+.required {
+  font-size: calc(10px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.requiredNormal { background: var(--sb-muted, #f1f5f9); color: var(--sb-text-muted, #94a3b8); border: 1px solid transparent; }
+.requiredPulsing { background: #fef3c7; color: #d97706; border: 1px solid #fde68a; }
+
+.chevron { margin-left: auto; font-size: calc(11px * var(--sb-font-scale, 1)); color: var(--sb-text-muted, #94a3b8); }
+
+/* Tiny inline spinner shown in the collapsed header while rates + tax are
+   being calculated (sync fetch, static + tax, or free + tax). Sits between
+   the header text and the chevron; margin-left:auto on chevron still pushes
+   it to the far right. */
+.headerSpinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--sb-border, #cbd5e1);
+  border-top-color: var(--sb-text-secondary, #64748b);
+  border-radius: 50%;
+  animation: headerSpin 700ms linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes headerSpin {
+  to { transform: rotate(360deg); }
+}
+
+.pulseHint { margin-top: 5px; font-size: calc(11.5px * var(--sb-font-scale, 1)); font-weight: 600; color: #d97706; padding-left: 22px; }
+
+.form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formPulsing {
+  padding: 12px;
+  background: #fffbeb;
+  border-radius: calc(var(--sb-radius, 12px) - 2px);
+  border: 1.5px solid #fde68a;
+}
+
+.select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  font-size: calc(13px * var(--sb-font-scale, 1));
+  outline: none;
+  background: var(--sb-input-bg, #fff);
+  font-family: inherit;
+  color: var(--sb-text, #0f172a);
+}
+
+.selectPlaceholder { color: var(--sb-text-muted, #94a3b8); }
+
+.pinRow { display: flex; gap: 8px; }
+
+.pinInput {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  font-size: calc(13px * var(--sb-font-scale, 1));
+  outline: none;
+  background: var(--sb-input-bg, #fff);
+  font-family: inherit;
+  color: var(--sb-text, #0f172a);
+}
+
+.ratesBtn {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--sb-primary, #0f172a);
+  color: var(--sb-bg, #fff);
+  font-size: calc(12.5px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ratesBtnDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  font-size: calc(11.5px * var(--sb-font-scale, 1));
+  color: #ef4444;
+  padding: 4px 0;
+}
+
+.ratesList {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rateRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  background: var(--sb-bg, #fff);
+}
+
+.rateRowSelected {
+  border-color: var(--sb-border-strong, #0f172a);
+  background: var(--sb-muted, #f8fafc);
+}
+
+.rateRadio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid var(--sb-border, #cbd5e1);
+  transition: border 0.15s;
+}
+
+.rateRadioSelected {
+  border: 4px solid var(--sb-border-strong, #0f172a);
+}
+
+.rateName {
+  flex: 1;
+  font-size: calc(12.5px * var(--sb-font-scale, 1));
+  font-weight: 400;
+  color: var(--sb-text, #0f172a);
+}
+
+.rateNameSelected {
+  font-weight: 600;
+}
+
+.ratePrice {
+  font-size: calc(12.5px * var(--sb-font-scale, 1));
+  font-weight: 600;
+  color: var(--sb-text, #0f172a);
+}
+
+.ratePriceFree {
+  color: var(--sb-savings, #16a34a);
+}

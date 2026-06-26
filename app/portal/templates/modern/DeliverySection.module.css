@@ -1,0 +1,255 @@
+/* Migrated from portal-deliveries-section-component.ts getDeliveriesStyles() */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.cardFulfilled {
+  opacity: 0.85;
+}
+
+.cardActive {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Header */
+.header {
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.headerLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.deliveryNo {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.badges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.headerInfo {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.headerInfo strong {
+  color: #0f172a;
+}
+
+.headerRight {
+  flex-shrink: 0;
+}
+
+.viewDetails {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2563eb;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.15s;
+}
+
+.viewDetails:hover {
+  color: #1d4ed8;
+}
+
+.chevron {
+  transition: transform 0.2s;
+}
+
+.viewDetailsExpanded .chevron {
+  transform: rotate(180deg);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 12px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.lockedLabel {
+  font-size: 10px;
+  color: #94a3b8;
+  font-style: italic;
+  margin-right: auto;
+}
+
+.actionBtnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.actionBtn:hover {
+  background: #f8fafc;
+}
+
+.actionBtn:disabled {
+  color: #94a3b8;
+  border-color: #f1f5f9;
+  cursor: not-allowed;
+  background: #ffffff;
+}
+
+.actionBtnPrimary {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.actionBtnPrimary:hover {
+  background: #1e293b;
+}
+
+.actionBtnPrimary:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  border-color: #e2e8f0;
+}
+
+/* Content */
+.content {
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.section {
+  padding: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.section:first-child {
+  border-top: none;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+}
+
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
+  gap: 12px;
+}
+
+/* Swap pending */
+.swapContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #f3f3f3;
+  border-radius: 12px;
+  padding: 12px;
+  max-width: 500px;
+}
+
+.swapBadge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #fef3c7;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #92400e;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+
+.swapBadge:hover {
+  background: #fde68a;
+}
+
+.swapChevron {
+  transition: transform 0.2s;
+}
+
+.swapChevronOpen {
+  transform: rotate(180deg);
+}
+
+.swapDivider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.swapDividerLine {
+  flex: 1;
+  height: 1px;
+  background: #f3f3f3;
+}
+
+.swapDividerLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid #f3f3f3;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #64748b;
+}

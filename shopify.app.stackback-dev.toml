@@ -1,0 +1,514 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "24b539515bca044201608f575446520d"
+name = "Stackback Dev"
+application_url = "https://corner-mothball-eraser.ngrok-free.dev/"
+embedded = true
+handle = "stackback-dev"
+
+[webhooks]
+api_version = "2025-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/compliance/customers/data_request"
+  compliance_topics = [ "customers/data_request" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/compliance/customers/redact"
+  compliance_topics = [ "customers/redact" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/compliance/shop/redact"
+  compliance_topics = [ "shop/redact" ]
+
+  [[webhooks.subscriptions]]
+  topics = [ "fulfillment_orders/scheduled_fulfillment_order_ready" ]
+  uri = "/webhooks/app/fulfillment-orders-scheduled-fulfillment-order-ready"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "draft_orders/update" ]
+  uri = "/webhooks/app/draft_orders-update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app_subscriptions/update" ]
+  uri = "/webhooks/app/app-subscriptions-update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create" ]
+  uri = "/webhooks/app/orders-create"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "selling_plan_groups/update" ]
+  uri = "/webhooks/app/selling-plan-groups-update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "subscription_contracts/create" ]
+  uri = "/webhooks/app/subscription-contracts-create"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_all_orders,read_assigned_fulfillment_orders,read_cart_transforms,read_customer_payment_methods,read_customers,read_delivery_customizations,read_files,read_inventory,read_locations,read_markets,read_merchant_managed_fulfillment_orders,read_metaobject_definitions,read_metaobjects,read_orders,read_own_subscription_contracts,read_payment_mandate,read_products,read_publications,read_purchase_options,read_script_tags,read_store_credit_accounts,read_themes,read_third_party_fulfillment_orders,unauthenticated_read_checkouts,unauthenticated_write_checkouts,write_app_proxy,write_cart_transforms,write_customers,write_delivery_customizations,write_discounts,write_draft_orders,write_files,write_merchant_managed_fulfillment_orders,write_metaobject_definitions,write_metaobjects,write_orders,write_own_subscription_contracts,write_payment_mandate,write_products,write_publications,write_purchase_options,write_script_tags,write_shipping,write_store_credit_account_transactions,write_themes,write_third_party_fulfillment_orders"
+
+[auth]
+redirect_urls = [
+  "https://corner-mothball-eraser.ngrok-free.dev/auth/callback",
+  "https://corner-mothball-eraser.ngrok-free.dev/auth/shopify/callback",
+  "https://corner-mothball-eraser.ngrok-free.dev/api/auth/callback"
+]
+
+[app_proxy]
+url = "https://corner-mothball-eraser.ngrok-free.dev/app_proxy"
+subpath = "stackback-portal"
+prefix = "apps"
+
+[pos]
+embedded = false
+
+[metaobjects.app.subscribe_plan_option]
+name = "Subscription Plan Option"
+
+  [metaobjects.app.subscribe_plan_option.access]
+  storefront = "public_read"
+
+  [metaobjects.app.subscribe_plan_option.capabilities]
+  publishable = true
+
+[metaobjects.app.subscribe_plan_option.fields.option_code]
+name = "Option Code"
+type = "number_integer"
+description = "Unique option code"
+
+[metaobjects.app.subscribe_plan_option.fields.title]
+name = "Title"
+type = "single_line_text_field"
+description = "Display title for this option"
+
+[metaobjects.app.subscribe_plan_option.fields.freq_value]
+name = "Frequency Value"
+type = "number_integer"
+description = "Frequency number (e.g., 1)"
+
+[metaobjects.app.subscribe_plan_option.fields.freq_unit]
+name = "Frequency Unit"
+type = "single_line_text_field"
+description = "Frequency unit: days, weeks, months"
+
+[metaobjects.app.subscribe_plan_option.fields.duration_type]
+name = "Duration Type"
+type = "single_line_text_field"
+description = "fixed or range"
+
+[metaobjects.app.subscribe_plan_option.fields.duration_min]
+name = "Duration Min"
+type = "number_integer"
+description = "Minimum deliveries (or fixed value)"
+
+[metaobjects.app.subscribe_plan_option.fields.duration_max]
+name = "Duration Max"
+type = "number_integer"
+description = "Maximum deliveries (range only)"
+
+[metaobjects.app.subscribe_plan_option.fields.discount_type]
+name = "Discount Type"
+type = "single_line_text_field"
+description = "none, percentage, or fixed"
+
+[metaobjects.app.subscribe_plan_option.fields.discount_value]
+name = "Discount Value"
+type = "number_decimal"
+description = "Discount amount"
+
+[metaobjects.app.subscribe_plan_option.fields.subtype]
+name = "Subtype"
+type = "single_line_text_field"
+description = "prepaid, pay_as_you_go, or both"
+
+[metaobjects.app.subscribe_plan_option.fields.tag_label]
+name = "Tag Label"
+type = "single_line_text_field"
+description = "Tag label (e.g., Best Value)"
+
+[metaobjects.app.subscribe_plan_option.fields.tag_color]
+name = "Tag Color"
+type = "color"
+description = "Tag color"
+
+[metaobjects.app.subscribe_plan_option.fields.freebies]
+name = "Freebies (deprecated)"
+type = "list.product_reference"
+description = "Legacy field. Do not use for new writes. See freebies2."
+
+[metaobjects.app.subscribe_plan_option.fields.freebies2]
+name = "Freebies"
+type = "json"
+description = "Freebie items: [{ nthOrder, productId, variantId, productTitle, productHandle, productImage }]. nthOrder = delivery number the gift ships with."
+
+[metaobjects.app.subscribe_plan_option.fields.image]
+name = "Image"
+type = "file_reference"
+description = "Display image for this plan option"
+
+[metaobjects.app.subscribe_plan]
+name = "Subscription Plan"
+
+  [metaobjects.app.subscribe_plan.access]
+  storefront = "public_read"
+
+  [metaobjects.app.subscribe_plan.capabilities]
+  publishable = true
+
+[metaobjects.app.subscribe_plan.fields.plan_id]
+name = "Plan ID"
+type = "number_integer"
+description = "Database plan ID for reference"
+
+[metaobjects.app.subscribe_plan.fields.subscribe_code]
+name = "Subscribe Code"
+type = "number_integer"
+description = "Unique subscribe code for multi-subscription support"
+
+[metaobjects.app.subscribe_plan.fields.title]
+name = "Title"
+type = "single_line_text_field"
+description = "Display title for the subscription plan"
+
+[metaobjects.app.subscribe_plan.fields.internal_title]
+name = "Internal Title"
+type = "single_line_text_field"
+description = "Internal reference name"
+
+[metaobjects.app.subscribe_plan.fields.active]
+name = "Active"
+type = "boolean"
+description = "Is subscription plan currently active"
+
+[metaobjects.app.subscribe_plan.fields.variants]
+name = "Variants"
+type = "list.variant_reference"
+description = "Product variants in this plan"
+
+[metaobjects.app.subscribe_plan.fields.products_json]
+name = "Products JSON"
+type = "json"
+description = "Product info with serialNumber: [{ variantId, serialNumber }]"
+
+[metaobjects.app.subscribe_plan.fields.selling_plan_group_id]
+name = "Selling Plan Group ID"
+type = "single_line_text_field"
+description = "Shopify selling plan group ID"
+
+[metaobjects.app.subscribe_plan.fields.shipping_type]
+name = "Shipping Type"
+type = "single_line_text_field"
+description = "Shipping mode: sync, static, or free"
+
+[metaobjects.app.subscribe_plan.fields.shipping_zones]
+name = "Shipping Zones"
+type = "json"
+description = "Available countries and provinces. Populated for sync and static modes, empty for free."
+
+[metaobjects.app.subscribe_plan.fields.shipping_static_rates]
+name = "Shipping Static Rates"
+type = "json"
+description = "Effective static rates (shop library with plan-level price overrides applied). Array order = evaluation priority."
+
+[metaobjects.app.subscribe_plan.fields.plan_options]
+name = "Plan Options"
+type = "list.metaobject_reference<$app:subscribe_plan_option>"
+description = "Subscription plan options"
+
+[metaobjects.app.bundle]
+name = "Bundle"
+
+  [metaobjects.app.bundle.access]
+  storefront = "public_read"
+
+  [metaobjects.app.bundle.capabilities]
+  publishable = true
+
+[metaobjects.app.bundle.fields.bundle_code]
+name = "Bundle Code"
+type = "number_integer"
+description = "Unique bundle code for cart transform matching"
+
+[metaobjects.app.bundle.fields.bundle_id]
+name = "Bundle ID"
+type = "number_integer"
+description = "Database bundle ID for reference"
+
+[metaobjects.app.bundle.fields.title]
+name = "Title"
+type = "single_line_text_field"
+description = "Display title for the bundle"
+
+[metaobjects.app.bundle.fields.internal_title]
+name = "Internal Title"
+type = "single_line_text_field"
+description = "Internal reference name"
+
+[metaobjects.app.bundle.fields.bundle_type]
+name = "Bundle Type"
+type = "single_line_text_field"
+description = "fixed or mix_and_match"
+
+[metaobjects.app.bundle.fields.active]
+name = "Active"
+type = "boolean"
+description = "Is bundle currently active"
+
+[metaobjects.app.bundle.fields.show_on_pdp]
+name = "Show on PDP"
+type = "boolean"
+description = "Show bundle on product detail pages"
+
+[metaobjects.app.bundle.fields.is_flash_sale_bundle]
+name = "Is Flash Sale Bundle"
+type = "boolean"
+description = "When true, this bundle is only surfaced inside flash-sale landing pages and filtered out of regular bundle lists"
+
+[metaobjects.app.bundle.fields.variants]
+name = "Variants"
+type = "list.variant_reference"
+description = "Product variants in this bundle"
+
+[metaobjects.app.bundle.fields.products_json]
+name = "Products JSON"
+type = "json"
+description = "Detailed product info: variantId, quantity, required, group"
+
+[metaobjects.app.bundle.fields.bundle_config]
+name = "Bundle Config"
+type = "json"
+description = "Pricing config: pricing_type, static_price, percentage_off, min_products, max_products, tiers"
+
+[metaobjects.app.bundle.fields.selling_plan_group_id]
+name = "Selling Plan Group ID"
+type = "single_line_text_field"
+description = "Shopify selling plan group ID"
+
+[metaobjects.app.bundle.fields.shipping_type]
+name = "Shipping Type"
+type = "single_line_text_field"
+description = "Shipping type: free, flat, or sync"
+
+[metaobjects.app.bundle.fields.shipping_zones]
+name = "Shipping Zones"
+type = "json"
+description = "Available shipping countries and provinces for sync type"
+
+[metaobjects.app.bundle.fields.shipping_static_rates]
+name = "Shipping Static Rates"
+type = "json"
+description = "Effective static rates (shop library with bundle-level price overrides applied). Array order = evaluation priority."
+
+[metaobjects.app.bundle.fields.plan_options]
+name = "Plan Options"
+type = "list.metaobject_reference<$app:subscribe_plan_option>"
+description = "Bundle subscription plan options"
+
+[metaobjects.app.portal_banner_slide]
+name = "Portal Banner Slide"
+
+  [metaobjects.app.portal_banner_slide.access]
+  storefront = "public_read"
+
+  [metaobjects.app.portal_banner_slide.capabilities]
+  publishable = true
+
+[metaobjects.app.portal_banner_slide.fields.title]
+name = "Title"
+type = "single_line_text_field"
+description = "Title displayed on the slide"
+
+[metaobjects.app.portal_banner_slide.fields.desktop_banner]
+name = "Desktop Banner"
+type = "file_reference"
+description = "Banner image for desktop"
+
+[metaobjects.app.portal_banner_slide.fields.mobile_banner]
+name = "Mobile Banner"
+type = "file_reference"
+description = "Banner image for mobile"
+
+[metaobjects.app.portal_banner_slide.fields.subtitle]
+name = "Subtitle"
+type = "single_line_text_field"
+description = "Subtitle text displayed below the title"
+
+[metaobjects.app.portal_banner_slide.fields.cta_text]
+name = "CTA Text"
+type = "single_line_text_field"
+description = "Button text for the call-to-action"
+
+[metaobjects.app.portal_banner_slide.fields.cta_link]
+name = "CTA Link"
+type = "url"
+description = "URL to redirect when CTA button is clicked"
+
+[metaobjects.app.portal_modern]
+name = "Portal Settings - Modern"
+
+  [metaobjects.app.portal_modern.access]
+  storefront = "public_read"
+
+  [metaobjects.app.portal_modern.capabilities]
+  publishable = true
+
+[metaobjects.app.portal_modern.fields.fonts]
+name = "Fonts"
+type = "json"
+description = "Font settings: body_font, header_font"
+
+[metaobjects.app.portal_modern.fields.colors]
+name = "Colors"
+type = "json"
+description = "Color settings: primary_brand_color, primary_button_color, primary_button_text_color"
+
+[metaobjects.app.portal_modern.fields.announcement_bar]
+name = "Announcement Bar"
+type = "json"
+description = "Announcement settings: background_color, text_color, text, show"
+
+[metaobjects.app.portal_modern.fields.header_logo]
+name = "Header Logo"
+type = "file_reference"
+description = "Logo image for portal header"
+
+[metaobjects.app.portal_modern.fields.nav_visibility]
+name = "Nav Visibility"
+type = "json"
+description = "Per-tab visibility flags: shop, subscriptions_orders, all_bundles, all_subscriptions, flash_sale"
+
+[metaobjects.app.portal_modern.fields.special_discount_code]
+name = "Special Discount Code"
+type = "json"
+description = "Single discount code object surfaced on the portal"
+
+[metaobjects.app.portal_modern.fields.promo_banner]
+name = "Promo Banner"
+type = "file_reference"
+description = "Single promotional banner image"
+
+[metaobjects.app.portal_modern.fields.trending_now]
+name = "Trending Now Collection"
+type = "collection_reference"
+description = "Collection shown as the featured products carousel"
+
+[metaobjects.app.portal_modern.fields.banner_slides]
+name = "Banner Slides"
+type = "list.metaobject_reference<$app:portal_banner_slide>"
+description = "Banner slides for the slideshow"
+
+[metaobjects.app.portal_modern.fields.flash_sale_banner]
+name = "Flash Sale Banner"
+type = "metaobject_reference<$app:portal_banner_slide>"
+description = "Single banner slide wired to a flash-sale landing page (timer + CTA derived at render)"
+
+[metaobjects.app.portal_modern.fields.widget_settings]
+name = "Widget Settings"
+type = "json"
+description = "Purchase options widget settings: group_bundle_variants"
+
+[metaobjects.app.landing_og_subscription]
+name = "Landing - OG Subscription"
+
+  [metaobjects.app.landing_og_subscription.access]
+  storefront = "public_read"
+
+  [metaobjects.app.landing_og_subscription.capabilities]
+  publishable = true
+
+[metaobjects.app.landing_og_subscription.fields.product]
+name = "Product"
+type = "product_reference"
+description = "Product this landing page subscribes to"
+
+[metaobjects.app.landing_og_subscription.fields.banner_one]
+name = "Banner 1"
+type = "metaobject_reference<$app:portal_banner_slide>"
+description = "First banner placement on the page"
+
+[metaobjects.app.landing_og_subscription.fields.banner_two]
+name = "Banner 2"
+type = "metaobject_reference<$app:portal_banner_slide>"
+description = "Second banner placement on the page"
+
+[metaobjects.app.landing_og_subscription.fields.product_details]
+name = "Product Details"
+type = "json"
+description = "Array of { title, content, order } sections"
+
+[metaobjects.app.landing_og_subscription.fields.faq]
+name = "FAQ"
+type = "json"
+description = "Array of { question, answer, order } entries"
+
+[metaobjects.app.landing_bundle_builder]
+name = "Landing - Bundle Builder"
+
+  [metaobjects.app.landing_bundle_builder.access]
+  storefront = "public_read"
+
+  [metaobjects.app.landing_bundle_builder.capabilities]
+  publishable = true
+
+[metaobjects.app.landing_bundle_builder.fields.bundle_ref]
+name = "Bundle"
+type = "metaobject_reference<$app:bundle>"
+description = "Bundle this landing page configures"
+
+[variant.metafields.subscribed.plans_config]
+name = "Subscription Plans Configuration"
+type = "json"
+description = "Configuration for subscription plans - managed by Subscription App 2.0"
+
+  [variant.metafields.subscribed.plans_config.access]
+  storefront = "public_read"
+
+[variant.metafields.purchase_options.metaobjects]
+name = "Purchase Options"
+type = "list.mixed_reference<$app:bundle, $app:subscribe_plan>"
+description = "References to bundle and subscription metaobjects for this variant"
+
+  [variant.metafields.purchase_options.metaobjects.access]
+  storefront = "public_read"
+
+[shop.metafields.subscribed.dummy_product_id]
+name = "Dummy Product ID"
+type = "single_line_text_field"
+description = "Internal dummy product for subscription management"
+
+  [shop.metafields.subscribed.dummy_product_id.access]
+  storefront = "public_read"
+
+[shop.metafields.subscribed.dummy_variant_id]
+name = "Dummy Variant ID"
+type = "single_line_text_field"
+description = "Internal dummy variant for subscription management"
+
+  [shop.metafields.subscribed.dummy_variant_id.access]
+  storefront = "public_read"
+
+[shop.metafields.subscribed.order_edits_product_id]
+name = "Order Edits Product ID"
+type = "single_line_text_field"
+description = "Internal product for order edit operations"
+
+  [shop.metafields.subscribed.order_edits_product_id.access]
+  storefront = "public_read"
+
+[shop.metafields.subscribed.order_edits_variant_id]
+name = "Order Edits Variant ID"
+type = "single_line_text_field"
+description = "Internal variant for order edit operations"
+
+  [shop.metafields.subscribed.order_edits_variant_id.access]
+  storefront = "public_read"

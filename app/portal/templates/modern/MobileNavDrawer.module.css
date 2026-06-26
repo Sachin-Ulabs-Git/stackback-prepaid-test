@@ -1,0 +1,118 @@
+@reference "../../styles/portal.css";
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.overlay {
+  @apply fixed inset-0 z-[9999] md:hidden;
+}
+
+.backdrop {
+  @apply absolute inset-0 bg-black/40;
+}
+
+.panel {
+  @apply absolute top-0 left-0 bottom-0 w-[280px] bg-white flex flex-col;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  animation: slideInLeft 0.2s ease-out;
+}
+
+.panelHeader {
+  @apply px-5 pt-5 pb-3 border-b border-slate-200;
+}
+
+.headerRow {
+  @apply flex items-center justify-between mb-1;
+}
+
+.heading {
+  @apply text-sm font-extrabold text-slate-900;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.closeBtn {
+  @apply p-1 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.subtext {
+  @apply text-xs text-slate-400;
+  margin: 0;
+}
+
+.nav {
+  @apply flex-1 p-3 flex flex-col gap-1 overflow-y-auto;
+}
+
+.navItem {
+  @apply flex items-center gap-2.5 px-3.5 py-3 rounded-lg text-left text-sm font-semibold transition-all no-underline;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.navItemInactive {
+  @apply text-slate-500;
+}
+
+.navItemActive {
+  @apply bg-lime-100 text-slate-900;
+}
+
+.navItemFlashInactive {
+  @apply text-orange-600;
+}
+
+.navItemFlashActive {
+  @apply bg-orange-50 text-orange-900;
+}
+
+.navLabel {
+  @apply flex-1;
+}
+
+.navChevron {
+  @apply opacity-40;
+}
+
+.ctaSection {
+  @apply px-4 pt-3 border-t border-slate-200 flex flex-col gap-2;
+}
+
+.goToStoreBtn {
+  @apply flex items-center justify-center gap-1.5 w-full px-3.5 py-3 rounded-lg text-[13px] font-semibold text-slate-600 no-underline hover:bg-slate-50 transition-colors;
+  border: 1.5px solid #e2e8f0;
+}
+
+.newBundleBtn {
+  @apply flex items-center justify-center gap-1.5 w-full px-3.5 py-3 rounded-lg text-[13px] font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors;
+  border: none;
+  cursor: pointer;
+}
+
+.newSubBtn {
+  @apply flex items-center justify-center gap-1.5 w-full px-3.5 py-3 rounded-lg text-[13px] font-bold text-slate-700 transition-colors hover:bg-slate-50;
+  background: transparent;
+  border: 1.5px solid #cbd5e1;
+  cursor: pointer;
+}
+
+.authSection {
+  @apply px-4 pb-6;
+}
+
+.divider {
+  @apply border-t border-slate-200 my-3;
+}
+
+.authBtn {
+  @apply flex items-center justify-center gap-1.5 w-full px-3.5 py-2.5 rounded-lg text-[13px] font-semibold text-slate-500 no-underline hover:text-slate-700 transition-colors;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}

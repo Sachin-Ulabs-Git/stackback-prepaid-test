@@ -1,0 +1,32 @@
+# terraform.tfvars.example - Example variables file
+# Copy this to terraform.tfvars and fill in your actual values
+
+# AWS Configuration
+aws_region = "ap-south-1"
+project_name = "ulabs-subscription-app"
+
+# Network Configuration
+vpc_cidr = "10.0.0.0/16"
+
+# Application Configuration
+app_port = 3000
+redis_port = 6379
+
+# Resource Allocation
+app_cpu = 512
+app_memory = 1024
+redis_cpu = 256
+redis_memory = 512
+desired_count = 2
+
+# Supabase Configuration (get these from your Supabase dashboard)
+supabase_url = "https://your-project-id.supabase.co"
+supabase_anon_key = "your-anon-key"
+supabase_service_role_key = "your-service-role-key"
+
+# Shopify Configuration (get these from your Shopify app dashboard)
+shopify_api_key = "your-shopify-api-key"
+shopify_api_secret = "your-shopify-api-secret"
+
+# Database Configuration
+database_url = "your-database-connection-string"

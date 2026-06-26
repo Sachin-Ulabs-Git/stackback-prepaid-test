@@ -1,0 +1,352 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 60px 24px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ── Sticky Focus Bar ─────────────────────────────────────────────────── */
+
+.focusBar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 12px 16px;
+}
+
+@media (min-width: 640px) {
+  .focusBar { padding: 16px 24px; }
+}
+
+.focusInner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.backBtn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.receiptIcon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.orderId {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.row2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* OrderTagPills carries its own row; tweak its margin so it aligns with the
+ * rest of the focus bar rows. */
+.row2 > * {
+  margin-bottom: 0 !important;
+}
+
+.statsRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  font-size: 12px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.statsRow::-webkit-scrollbar {
+  display: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.statDivider {
+  width: 1px;
+  height: 28px;
+  background: #e2e8f0;
+  margin: 0 12px;
+  flex-shrink: 0;
+}
+
+.statLabel {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.statValue {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.statValueLink {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+/* ── Content below focus bar ──────────────────────────────────────────── */
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .content { padding: 24px; }
+}
+
+/* ── Cancelled banner ─────────────────────────────────────────────────── */
+
+.cancelledBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.cancelledIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: #fee2e2;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cancelledTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7f1d1d;
+  margin: 0;
+}
+
+.cancelledSubtitle {
+  font-size: 12px;
+  color: #b91c1c;
+  margin: 2px 0 0;
+}
+
+/* ── Items sections ───────────────────────────────────────────────────── */
+
+.itemsSection {
+  margin-bottom: 16px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dotBlue,
+.dotPurple {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.dotBlue { background: #60a5fa; }
+.dotPurple { background: #c084fc; }
+
+.itemsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .itemsGrid { grid-template-columns: 1fr 1fr; }
+}
+
+.onetimeBanner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ── Payment Summary + Contact/Addresses 2-col ────────────────────────── */
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .twoColGrid { grid-template-columns: 1fr 1fr; }
+}
+
+.infoCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.summaryLabel {
+  color: #64748b;
+}
+
+.summaryValue {
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.summaryTotalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.summaryTotalLabel,
+.summaryTotalValue {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.paymentBlock {
+  border-top: 1px solid #f1f5f9;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.infoSection {
+  margin-bottom: 12px;
+}
+
+.infoSection:last-child {
+  margin-bottom: 0;
+}
+
+.infoHeading {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+}
+
+.infoBody {
+  font-size: 12px;
+  color: #1e293b;
+  margin: 0 0 2px;
+}
+
+.infoSub {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 2px;
+}
+
+.infoMeta {
+  font-size: 10px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.addressLine {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 2px;
+  line-height: 1.5;
+}

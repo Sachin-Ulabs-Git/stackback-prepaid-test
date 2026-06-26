@@ -1,0 +1,108 @@
+@reference "../../styles/portal.css";
+
+.banner {
+  @apply block w-full text-left rounded-xl overflow-hidden mb-6 relative no-underline transition-all;
+  /* Fallback base color in case no image is set — orange-600 tone. */
+  background: #ea580c;
+  isolation: isolate;
+}
+
+.banner:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Merchant image layers — absolute-fill, swap desktop/mobile via viewport. */
+.desktopImg,
+.mobileImg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.desktopImg { display: block; }
+.mobileImg { display: none; }
+
+@media (max-width: 640px) {
+  .desktopImg { display: none; }
+  .mobileImg { display: block; }
+}
+
+/* Left-weighted orange gradient overlay — sits above the image so the chrome
+ * on the left stays readable while the image peeks through on the right. */
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(234, 88, 12, 0.95) 0%,
+    rgba(249, 115, 22, 0.75) 45%,
+    rgba(249, 115, 22, 0.2) 100%
+  );
+  z-index: 1;
+}
+
+.inner {
+  @apply relative p-5 sm:p-6;
+  z-index: 2;
+}
+
+.topRow {
+  @apply flex items-center justify-between mb-3;
+}
+
+.leftStatus {
+  @apply flex items-center gap-2;
+}
+
+.livePill {
+  @apply inline-flex items-center gap-1 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full;
+  backdrop-filter: blur(4px);
+}
+
+.endsInText {
+  @apply text-[10px] font-medium;
+  color: #ffedd5;
+}
+
+.tiles {
+  @apply flex items-center gap-1 sm:gap-1.5 shrink-0;
+}
+
+.tile {
+  @apply flex flex-col items-center bg-white/15 rounded-lg px-1.5 py-1 sm:px-2.5 sm:py-1.5;
+  backdrop-filter: blur(4px);
+}
+
+.tileValue {
+  @apply text-sm sm:text-lg font-bold text-white leading-tight;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.tileLabel {
+  @apply text-[7px] sm:text-[8px] uppercase tracking-wider;
+  color: #fed7aa;
+}
+
+.title {
+  @apply text-lg sm:text-xl font-bold text-white mb-1;
+  margin-top: 0;
+}
+
+.subtitle {
+  @apply text-xs sm:text-sm;
+  color: #ffedd5;
+  margin: 0;
+}
+
+.ctaChip {
+  @apply mt-3 inline-flex items-center gap-1.5 bg-white text-xs font-bold px-4 py-2 rounded-lg transition-colors;
+  color: #c2410c;
+}
+
+.banner:hover .ctaChip {
+  background: #fff7ed;
+}

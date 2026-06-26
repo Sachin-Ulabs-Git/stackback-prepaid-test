@@ -1,0 +1,1 @@
+ALTER TABLE "bundle_details" ADD CONSTRAINT "unique_parent_order_shop_bundle" UNIQUE("parent_order_id","shop","bundleId");

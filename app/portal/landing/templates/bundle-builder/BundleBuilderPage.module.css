@@ -1,0 +1,155 @@
+.page {
+  min-height: 100vh;
+  font-family: var(--landing-font-body, system-ui, sans-serif);
+  background: var(--sb-muted);
+  color: var(--sb-text);
+}
+
+/* Back-to-dashboard link shown above the main bundle layout. Flush to the left
+   edge of the viewport, same affordance as the OG subscription landing page. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 16px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sb-text-muted, #64748b);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.backLink:hover {
+  color: var(--sb-text-primary, #0f172a);
+}
+
+.notFound {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--sb-text-muted);
+  font-size: 14px;
+}
+
+/* Desktop: side-by-side */
+@media (min-width: 768px) {
+  .main {
+    display: flex;
+    height: calc(100vh - var(--header-h, 56px));
+    overflow: hidden;
+  }
+  .gridPanel {
+    flex: 0 0 62%;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .sidebar {
+    flex: 0 0 38%;
+    display: flex;
+    flex-direction: column;
+    border-left: 1.5px solid var(--sb-border);
+    background: var(--sb-bg);
+    overflow: hidden;
+    min-height: 0;
+  }
+  .mobileBar {
+    display: none;
+  }
+}
+
+/* Mobile: stacked */
+@media (max-width: 767px) {
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .gridPanel {
+    flex: 1;
+    padding-bottom: 100px;
+  }
+  .sidebar {
+    display: none;
+  }
+  .mobileBar {
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+  }
+}
+
+/* Bundle info */
+.bundleInfo {
+  padding: 20px 28px 8px;
+}
+@media (max-width: 767px) {
+  .bundleInfo {
+    padding: 16px 16px 8px;
+    background: var(--sb-bg);
+  }
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--sb-text);
+  margin: 0 !important;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+@media (max-width: 767px) {
+  .title { font-size: 20px; }
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--sb-text-secondary, var(--sb-text-muted));
+  margin: 8px 0 0 !important;
+  line-height: 1.5;
+}
+
+/* Meta pills */
+.pills {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--sb-radius-sm);
+  background: var(--sb-muted);
+  color: var(--sb-text-muted);
+  border: 1px solid var(--sb-border);
+}
+.pillAccent {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--sb-radius-sm);
+  background: var(--sb-savings-subtle);
+  color: var(--sb-savings);
+  border: 1px solid var(--sb-savings-border);
+}
+
+/* Mobile-only helper */
+.mobileOnly { display: none; }
+@media (max-width: 767px) {
+  .mobileOnly { display: block; }
+}
+
+/* Mobile subscription section (in page flow) */
+.mobileSubscription {
+  display: none;
+}
+@media (max-width: 767px) {
+  .mobileSubscription {
+    display: block;
+    margin: 0 16px 24px;
+    padding: 20px;
+    background: var(--sb-bg);
+    border-radius: var(--sb-radius);
+    border: 1.5px solid var(--sb-border);
+  }
+}

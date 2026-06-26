@@ -1,0 +1,1 @@
+ALTER TABLE "subscribe" ADD COLUMN "dummy_shipping_variants" jsonb;

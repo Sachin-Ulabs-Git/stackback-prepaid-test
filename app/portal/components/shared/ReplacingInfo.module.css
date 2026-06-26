@@ -1,0 +1,25 @@
+@reference "../../styles/portal.css";
+
+.box {
+  @apply bg-slate-50 rounded-xl p-3 border border-slate-300;
+}
+
+.label {
+  @apply text-[10px] font-medium text-slate-500 uppercase tracking-wider mb-1;
+}
+
+.product {
+  @apply text-xs text-slate-700;
+}
+
+.diff {
+  @apply text-xs font-medium mt-1;
+}
+
+.diffUp {
+  @apply text-emerald-600;
+}
+
+.diffDown {
+  @apply text-emerald-600;
+}

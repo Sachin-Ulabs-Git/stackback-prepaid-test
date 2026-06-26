@@ -1,0 +1,1 @@
+ALTER TABLE "subscribe_plan_option" ADD COLUMN "image" json;

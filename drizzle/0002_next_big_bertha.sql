@@ -1,0 +1,1 @@
+ALTER TABLE "portal_templates" ADD COLUMN "html_template" text;

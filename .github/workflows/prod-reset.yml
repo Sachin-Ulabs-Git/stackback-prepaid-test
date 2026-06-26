@@ -1,0 +1,57 @@
+name: Production Database Reset
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type RESET to confirm'
+        required: true
+
+jobs:
+  reset:
+    if: github.event.inputs.confirm == 'RESET'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Truncate all tables
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+        run: |
+          echo "🔴 Truncating all production tables..."
+          psql $DATABASE_URL -c "TRUNCATE TABLE scheduled_jobs, subscription_usage, email_logs, admin_notifications, bundle_details, subscription_details, customers, subscribe_product, subscribe_plan_option, subscribe, bundle_product, bundle_plan_option, bundle, settings, portal_templates, shop_portal_settings, email_templates, session CASCADE;"
+          echo "✅ All tables truncated."
+
+      - name: Seed portal templates
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+        run: |
+          echo "🎨 Seeding portal templates..."
+          npm run seed:portal-templates:prod
+          echo "✅ Portal templates seeded."
+
+      - name: Seed email templates
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+        run: |
+          echo "📧 Seeding email templates..."
+          npm run seed:email-templates:prod
+          echo "✅ Email templates seeded."
+
+      - name: Summary
+        run: |
+          echo "🎉 Production database reset complete."
+          echo "Next steps:"
+          echo "  1. Restart Redis ECS task to clear orphan jobs"
+          echo "  2. Visit app in Shopify admin to re-authenticate"
+          echo "  3. Delete this workflow file after use"

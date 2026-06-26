@@ -1,0 +1,54 @@
+@reference "../../styles/portal.css";
+
+.card {
+  @apply bg-white rounded-xl border border-slate-200 overflow-hidden;
+}
+
+.cardDisabled {
+  opacity: 0.6;
+}
+
+.imageWrap {
+  @apply bg-slate-50 p-2 flex items-center justify-center relative;
+  aspect-ratio: 1;
+}
+
+.image {
+  @apply w-full h-full object-cover rounded-md;
+}
+
+.soldOutBadge {
+  @apply absolute top-2 left-2 px-1.5 py-0.5 text-[9px] font-bold bg-red-100 text-red-700 rounded;
+}
+
+.body {
+  @apply p-2;
+}
+
+.title {
+  @apply text-[11px] font-medium text-slate-900 mb-1 line-clamp-1;
+}
+
+.priceRow {
+  @apply flex items-center gap-1 mb-1.5;
+}
+
+.priceOriginal {
+  @apply text-[9px] text-slate-400 line-through;
+}
+
+.priceCurrent {
+  @apply text-[11px] font-bold text-slate-900;
+}
+
+.discountBadge {
+  @apply text-[8px] font-bold bg-yellow-100 text-yellow-800 px-1 py-0.5 rounded;
+}
+
+.addBtn {
+  @apply w-full py-1.5 bg-slate-900 text-white text-[10px] font-medium rounded-lg hover:bg-slate-800 transition-colors text-center;
+}
+
+.addBtnDisabled {
+  @apply bg-slate-300 text-slate-500 cursor-not-allowed hover:bg-slate-300;
+}

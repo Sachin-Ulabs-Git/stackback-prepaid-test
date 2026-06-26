@@ -1,0 +1,35 @@
+{
+  "ratings": {
+    "stars": {
+      "label": "Ratings"
+    },
+    "home": {
+      "recommendationText": "Recommended Product!"
+    }
+  },
+  "bundle_section": {
+    "products_title": "PRODUCTS",
+    "selected_text": "Selected",
+    "choose_plan_title": "CHOOSE YOUR PLAN",
+    "choose_plan_subtitle": "Select the option that works best for you",
+    "one_time_purchase": "One-time purchase",
+    "one_time_subtitle": "Pay upfront for all deliveries",
+    "pay_as_you_go": "Pay as you go",
+    "prepaid": "Prepaid",
+    "deliveries": "deliveries",
+    "deliveries_stepper_label": "How many deliveries do you want?",
+    "added_to_bundle": "Added to Bundle",
+    "add_to_bundle": "Add to Bundle",
+    "savings_text": "Yay! You are saving",
+    "progress_title": "YOU'RE SO CLOSE!",
+    "product_selected": "product selected",
+    "add_more": "Add",
+    "more": "More",
+    "unlock": "UNLOCK",
+    "checkout": "CHECKOUT",
+    "added_success": "Added to cart successfully!",
+    "no_bundle_message": "Please select a bundle in the theme editor settings.",
+    "extra_off": "EXTRA % OFF",
+    "off": "Off"
+  }
+}

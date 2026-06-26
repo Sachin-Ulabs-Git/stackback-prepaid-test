@@ -1,0 +1,1 @@
+ALTER TABLE "bundle_product" ADD COLUMN "display_only" boolean DEFAULT false;

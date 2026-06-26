@@ -1,0 +1,192 @@
+@reference "../../../styles/portal.css";
+
+/* Tiered progress */
+.tierProgress {
+  margin-bottom: 14px;
+  background: var(--sb-muted, #f8fafc);
+  border-radius: calc(var(--sb-radius, 12px) - 2px);
+  padding: 10px 12px;
+}
+.tierHeader { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.tierStatus { font-size: calc(12px * var(--sb-font-scale, 1)); font-weight: 600; color: var(--sb-text, #0f172a); }
+.tierDiscount { color: var(--sb-savings, #16a34a); }
+.tierHint { font-size: calc(11px * var(--sb-font-scale, 1)); color: var(--sb-text-secondary, #64748b); }
+.tierBar { background: var(--sb-border, #e2e8f0); border-radius: 99px; height: 6px; overflow: hidden; }
+.tierFill { height: 100%; border-radius: 99px; background: var(--sb-text-muted, #94a3b8); transition: width 0.3s; }
+.tierFillUnlocked { background: linear-gradient(90deg, var(--sb-savings, #16a34a), #22c55e); }
+.tierLabels { display: flex; justify-content: space-between; margin-top: 5px; }
+.tierLabel { font-size: calc(10px * var(--sb-font-scale, 1)); font-weight: 600; color: var(--sb-text-muted, #94a3b8); }
+.tierLabelActive { color: var(--sb-savings, #16a34a); }
+
+/* MAM header */
+.mamHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.mamTitle { font-size: calc(13px * var(--sb-font-scale, 1)); font-weight: 600; color: var(--sb-text, #0f172a); }
+.mamCounter { font-size: calc(12px * var(--sb-font-scale, 1)); color: var(--sb-text-secondary, #64748b); }
+
+/* Product row */
+.productRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--sb-muted, #f1f5f9);
+}
+.productRow:last-child { border-bottom: none; }
+
+.productImg {
+  width: 40px;
+  height: 40px;
+  background: var(--sb-muted, #f8fafc);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.productImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.productInfo { flex: 1; min-width: 0; }
+.productTitle { font-size: calc(13px * var(--sb-font-scale, 1)); font-weight: 600; color: var(--sb-text, #0f172a); display: block; }
+.productVariant { font-size: calc(11.5px * var(--sb-font-scale, 1)); color: var(--sb-text-secondary, #64748b); display: block; }
+
+/* Grouped variant picker */
+.variantPickers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 2px;
+}
+
+.variantOptionRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.variantSelectLabel {
+  font-size: calc(10px * var(--sb-font-scale, 1));
+  font-weight: 500;
+  color: var(--sb-text-secondary, #64748b);
+  white-space: nowrap;
+}
+
+.variantLabel {
+  font-size: calc(10px * var(--sb-font-scale, 1));
+  color: var(--sb-text-secondary, #64748b);
+  display: block;
+}
+
+.variantSelect {
+  font-size: calc(11px * var(--sb-font-scale, 1));
+  padding: 3px 20px 3px 8px;
+  border: 1px solid var(--sb-border, #e2e8f0);
+  border-radius: 6px;
+  background: var(--sb-bg, #fff);
+  color: var(--sb-text, #0f172a);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  min-width: 0;
+}
+
+.variantSelect:focus {
+  outline: none;
+  border-color: var(--sb-border-strong, #0f172a);
+}
+.productFree { font-size: calc(11.5px * var(--sb-font-scale, 1)); color: var(--sb-savings, #16a34a); font-weight: 600; display: block; }
+
+/* Sold out */
+.soldOut {
+  font-size: calc(12px * var(--sb-font-scale, 1));
+  font-weight: 600;
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+/* Fixed qty badge */
+.fixedQty {
+  background: var(--sb-muted, #f1f5f9);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: calc(12px * var(--sb-font-scale, 1));
+  font-weight: 600;
+  color: var(--sb-text-secondary, #64748b);
+}
+
+/* MAM counter — hardened against host-theme `button {}` bleed.
+   CSS-module rules are exempt from the #portal-root specificity boost, so the
+   button styles are nested under .counter (0-2-0) and reset every property a
+   theme might set (bg, radius, padding, appearance, box-shadow, min-width). */
+.counter {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--sb-border, #e2e8f0);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sb-bg, #fff);
+}
+.counter .counterBtn {
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(16px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  font-family: inherit;
+  line-height: 1;
+  text-align: center;
+}
+.counter .counterBtnActive { background: var(--sb-muted, #f1f5f9); color: var(--sb-text, #0f172a); cursor: pointer; }
+.counter .counterBtnDisabled { background: transparent; color: #cbd5e1; cursor: default; }
+.counter .counterVal {
+  width: 28px;
+  min-width: 28px;
+  text-align: center;
+  background: var(--sb-bg, #fff);
+  font-size: calc(13px * var(--sb-font-scale, 1));
+  font-weight: 700;
+  color: var(--sb-text, #0f172a);
+}
+
+/* Pricing summary */
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--sb-muted, #f8fafc);
+  border-radius: calc(var(--sb-radius, 12px) - 2px);
+}
+.summaryLeft { font-size: calc(12px * var(--sb-font-scale, 1)); color: var(--sb-text-secondary, #64748b); }
+.summaryOriginal { text-decoration: line-through; }
+.summaryDiscount { margin-left: 8px; color: var(--sb-savings, #16a34a); font-weight: 700; }
+.summaryRight { font-size: calc(15px * var(--sb-font-scale, 1)); font-weight: 800; color: var(--sb-text, #0f172a); }
+.summaryDiscountLabel { font-size: calc(11px * var(--sb-font-scale, 1)); color: var(--sb-savings, #16a34a); margin-left: 6px; }
+
+/* Pitch */
+.pitch { font-size: calc(11px * var(--sb-font-scale, 1)); color: var(--sb-text-secondary, #64748b); font-style: italic; margin-top: 2px; }

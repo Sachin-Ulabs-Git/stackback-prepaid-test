@@ -1,0 +1,66 @@
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 24px 24px 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.headerTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sb-text);
+  letter-spacing: -0.2px;
+}
+.clearBtn {
+  font-size: 11px;
+  color: var(--sb-text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: underline;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+}
+.emptyIcon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.emptyTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-text);
+  margin-bottom: 4px;
+}
+.emptyText {
+  font-size: 12.5px;
+  color: var(--sb-text-muted);
+  line-height: 1.5;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subscriptionSection {
+  margin-top: 16px;
+  border-top: 1px solid var(--sb-border);
+  padding-top: 16px;
+}
+
+.bottom {
+  border-top: 1.5px solid var(--sb-border);
+  background: var(--sb-bg);
+  flex-shrink: 0;
+}

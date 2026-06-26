@@ -1,0 +1,1 @@
+ALTER TABLE "settings" RENAME COLUMN "time_to_delivery" TO "timing_configs";

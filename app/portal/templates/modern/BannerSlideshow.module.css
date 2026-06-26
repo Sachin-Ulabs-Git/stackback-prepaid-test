@@ -1,0 +1,170 @@
+.section {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+.track {
+  position: relative;
+}
+
+.slide {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(to right, #fef3c7, #fffbeb);
+}
+
+/* First slide sets the height — all others match it */
+.slide:first-child {
+  position: relative;
+}
+
+.slideActive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* First slide: image in flow to set track height */
+.slide:first-child .image {
+  position: relative;
+  display: block;
+  height: auto;
+}
+
+.slide:first-child .content {
+  position: absolute;
+  inset: 0;
+}
+
+.hasImage {
+  background: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hasImage .content {
+  background: linear-gradient(to right, rgba(0,0,0,0.5), transparent);
+}
+
+.text {
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #475569;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.hasImage .title {
+  color: #fff;
+}
+
+.hasImage .subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cta {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.15s;
+}
+
+.cta:hover {
+  background: #1e293b;
+}
+
+.hasImage .cta {
+  background: #fff;
+  color: #0f172a;
+}
+
+.hasImage .cta:hover {
+  background: #f1f5f9;
+}
+
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s;
+}
+
+.dotActive {
+  background: #0f172a;
+}
+
+.hasImage .dot {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.hasImage .dotActive {
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+}

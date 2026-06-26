@@ -1,0 +1,136 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--sb-muted);
+  border-radius: var(--sb-radius-in);
+  border: 1px solid var(--sb-border);
+}
+.row.compact {
+  gap: 8px;
+  padding: 7px 10px;
+}
+.row.freeGift {
+  background: var(--sb-savings-subtle);
+  border-color: var(--sb-savings-border);
+}
+
+.thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sb-radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.thumbSm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--sb-radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumbPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sb-muted);
+  color: var(--sb-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sb-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compact .title {
+  font-size: 11.5px;
+}
+.variantText {
+  font-size: 11px;
+  color: var(--sb-text-muted);
+}
+.compact .variantText {
+  font-size: 10px;
+}
+
+.priceCol {
+  text-align: right;
+  flex-shrink: 0;
+}
+.linePrice {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+.compact .linePrice {
+  font-size: 11.5px;
+}
+.strikePrice {
+  font-size: 11px;
+  color: var(--sb-text-muted);
+  text-decoration: line-through;
+}
+.compact .strikePrice {
+  font-size: 10px;
+}
+.freeLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sb-savings);
+}
+.compact .freeLabel {
+  font-size: 11.5px;
+}
+.qtyNote {
+  font-size: 10.5px;
+  color: var(--sb-text-muted);
+}
+
+.miniStepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--sb-border);
+  border-radius: var(--sb-radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.miniBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: var(--sb-muted);
+  color: var(--sb-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.miniBtn:disabled {
+  color: var(--sb-text-muted);
+  cursor: default;
+}
+.miniVal {
+  width: 20px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sb-text);
+  background: var(--sb-bg);
+}

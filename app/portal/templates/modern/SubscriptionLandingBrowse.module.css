@@ -1,0 +1,51 @@
+/* Page header (mirrors BundleShowcaseBrowse pattern). */
+.pageHeader {
+  margin: 0 0 20px;
+}
+
+.pageHeaderTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.pageHeaderTitle {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.pageHeaderCount {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.pageHeaderSubtitle {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.errorBox {
+  padding: 16px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.errorText {
+  color: #b91c1c;
+  font-size: 13px;
+  margin: 0;
+}

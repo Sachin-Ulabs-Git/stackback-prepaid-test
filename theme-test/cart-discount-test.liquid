@@ -1,0 +1,186 @@
+{% comment %}
+  Cart Discount Test
+  ------------------
+  Standalone test section to verify that `POST /cart/update.js { discount: CODE }`
+  applies a Shopify discount to the cart on a real store — and that it carries into
+  the custom (Gokwik) checkout. Mirrors the exact flow used by
+  app/portal/utils/cart.ts (addToCartFetch -> applyCartDiscountCodes).
+
+  How to use:
+  1. Copy this file into your theme: Edit code -> Sections -> Add a new section,
+     name it `cart-discount-test`, paste these contents.
+  2. Add the section to any page via the theme customizer ("Add section").
+  3. In its settings, map a test product, enter a test discount code, set quantity.
+  4. Click "Add to cart + apply discount" and read the verdict.
+
+  No app install required — pure Liquid + the standard cart AJAX API.
+{% endcomment %}
+
+{%- assign test_variant = section.settings.test_product.selected_or_first_available_variant -%}
+
+<div
+  id="sb-cart-discount-test-{{ section.id }}"
+  class="sb-cdt"
+  data-variant-id="{{ test_variant.id }}"
+  data-quantity="{{ section.settings.quantity | default: 1 }}"
+  data-discount-code="{{ section.settings.discount_code | escape }}"
+  data-go-to-checkout="{{ section.settings.go_to_checkout }}"
+  style="max-width:640px;margin:24px auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px;font-family:-apple-system,Segoe UI,Roboto,sans-serif;"
+>
+  <h2 style="margin:0 0 12px;font-size:18px;">Cart Discount Test</h2>
+
+  {%- if test_variant == nil -%}
+    <p style="color:#b91c1c;">No product mapped. Open this section's settings and select a test product.</p>
+  {%- else -%}
+    <div style="font-size:13px;color:#475569;line-height:1.7;margin-bottom:14px;">
+      <div><strong>Product:</strong> {{ section.settings.test_product.title }}</div>
+      <div><strong>Variant ID:</strong> {{ test_variant.id }}</div>
+      <div><strong>Quantity:</strong> {{ section.settings.quantity | default: 1 }}</div>
+      <div><strong>Discount code:</strong>
+        {%- if section.settings.discount_code != blank -%}
+          <code>{{ section.settings.discount_code }}</code>
+        {%- else -%}
+          <em>(none — automatic-discount test)</em>
+        {%- endif -%}
+      </div>
+      <div><strong>Redirect to checkout:</strong> {{ section.settings.go_to_checkout }}</div>
+    </div>
+
+    <button
+      type="button"
+      class="sb-cdt-run"
+      style="background:#111827;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:14px;cursor:pointer;"
+    >
+      Add to cart + apply discount
+    </button>
+
+    <div class="sb-cdt-verdict" style="margin-top:14px;font-size:15px;font-weight:600;"></div>
+    <pre class="sb-cdt-out" style="margin-top:10px;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;font-size:12px;overflow:auto;max-height:340px;white-space:pre-wrap;"></pre>
+  {%- endif -%}
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("sb-cart-discount-test-{{ section.id }}");
+  if (!root) return;
+  var btn = root.querySelector(".sb-cdt-run");
+  if (!btn) return;
+  var out = root.querySelector(".sb-cdt-out");
+  var verdict = root.querySelector(".sb-cdt-verdict");
+
+  function log(label, data) {
+    console.log("[cart-discount-test] " + label, data);
+    out.textContent += label + "\n" + (typeof data === "string" ? data : JSON.stringify(data, null, 2)) + "\n\n";
+  }
+  function money(cents) { return "$" + (Number(cents || 0) / 100).toFixed(2); }
+
+  btn.addEventListener("click", async function () {
+    out.textContent = "";
+    verdict.textContent = "";
+    btn.disabled = true;
+    btn.textContent = "Running…";
+
+    var variantId = parseInt(root.dataset.variantId, 10);
+    var quantity = parseInt(root.dataset.quantity, 10) || 1;
+    var code = (root.dataset.discountCode || "").trim();
+    var goToCheckout = root.dataset.goToCheckout === "true";
+
+    try {
+      // 1. Add the mapped product to cart (mirrors addToCartFetch).
+      var addRes = await fetch("/cart/add.js", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ items: [{ id: variantId, quantity: quantity }] }),
+      });
+      log("POST /cart/add.js -> " + addRes.status, await addRes.json().catch(function () { return {}; }));
+
+      // 2. Apply the discount code (THE CALL UNDER TEST — mirrors applyCartDiscountCodes).
+      if (code) {
+        var updRes = await fetch("/cart/update.js", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ discount: code }),
+        });
+        log("POST /cart/update.js { discount: '" + code + "' } -> " + updRes.status,
+          await updRes.json().catch(function () { return {}; }));
+      } else {
+        log("No code configured", "Skipping /cart/update.js — testing automatic discount self-apply.");
+      }
+
+      // 3. Re-read the cart and report.
+      var cart = await (await fetch("/cart.js", { headers: { Accept: "application/json" } })).json();
+      var summary = {
+        item_count: cart.item_count,
+        items_subtotal_price: money(cart.items_subtotal_price),
+        total_discount: money(cart.total_discount),
+        total_price: money(cart.total_price),
+        discount_codes: cart.discount_codes,
+        cart_level_discount_applications: cart.cart_level_discount_applications,
+      };
+      log("GET /cart.js (summary)", summary);
+
+      // 4. Verdict.
+      var applied = (Number(cart.total_discount) > 0) ||
+        (Array.isArray(cart.discount_codes) && cart.discount_codes.some(function (d) { return d.applicable; })) ||
+        (Array.isArray(cart.cart_level_discount_applications) && cart.cart_level_discount_applications.length > 0);
+      if (applied) {
+        verdict.textContent = "Discount applied ✓ — saved " + money(cart.total_discount) + " (total " + money(cart.total_price) + ")";
+        verdict.style.color = "#15803d";
+      } else {
+        verdict.textContent = "No discount applied ✗ (total " + money(cart.total_price) + ")";
+        verdict.style.color = "#b91c1c";
+      }
+
+      // 5. Optional: jump to checkout to confirm Gokwik reflects it.
+      if (goToCheckout) {
+        log("Redirecting", "/checkout");
+        window.location.href = "/checkout";
+        return;
+      }
+    } catch (e) {
+      verdict.textContent = "Error ✗";
+      verdict.style.color = "#b91c1c";
+      log("ERROR", (e && e.message) || String(e));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Add to cart + apply discount";
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Cart Discount Test",
+  "settings": [
+    {
+      "type": "product",
+      "id": "test_product",
+      "label": "Test product to add"
+    },
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "Discount code to apply",
+      "info": "Leave blank to test an automatic discount (self-applies on add)."
+    },
+    {
+      "type": "number",
+      "id": "quantity",
+      "label": "Quantity",
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "go_to_checkout",
+      "label": "Redirect to checkout after applying",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart Discount Test"
+    }
+  ]
+}
+{% endschema %}

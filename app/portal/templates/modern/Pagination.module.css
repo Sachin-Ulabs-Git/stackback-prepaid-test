@@ -1,0 +1,25 @@
+@reference "../../styles/portal.css";
+
+.container {
+  @apply flex items-center justify-center gap-1 my-6;
+}
+
+.navBtn {
+  @apply p-1.5 rounded hover:bg-slate-100 text-slate-400;
+}
+
+.pageBtn {
+  @apply w-8 h-8 rounded text-xs font-medium transition-colors;
+}
+
+.active {
+  @apply bg-slate-900 text-white;
+}
+
+.inactive {
+  @apply hover:bg-slate-100 text-slate-600;
+}
+
+.ellipsis {
+  @apply text-slate-400 cursor-default;
+}
